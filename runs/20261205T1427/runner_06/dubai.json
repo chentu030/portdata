@@ -1,0 +1,102 @@
+{
+  "port": "dubai",
+  "name": "杜拜 Dubai Trade",
+  "protection": "WAF",
+  "timestamp": "2026-12-05T14:34:27.441629+00:00",
+  "urls": [
+    {
+      "url": "https://www.dubaitrade.ae/",
+      "label": "homepage",
+      "attempts": [
+        {
+          "strategy": "direct_chrome",
+          "desc": "直連 Chrome UA＋完整標頭",
+          "url": "https://www.dubaitrade.ae/",
+          "status": null,
+          "size": 0,
+          "is_challenge": null,
+          "has_content": null,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.dubaitrade.ae', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dubaitrade.ae', port=443) at 0x7d3729e268d0>, 'Connection to www.dubaitrade.ae timed out. (connect timeout=30)'))",
+          "content_hash": null,
+          "snippet": ""
+        },
+        {
+          "strategy": "session_cookie",
+          "desc": "Session 模式：先拿首頁 cookie 再訪問目標頁",
+          "url": "https://www.dubaitrade.ae/",
+          "status": null,
+          "size": 0,
+          "is_challenge": null,
+          "has_content": null,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.dubaitrade.ae', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dubaitrade.ae', port=443) at 0x7d3729e240e0>, 'Connection to www.dubaitrade.ae timed out. (connect timeout=30)'))",
+          "content_hash": null,
+          "snippet": ""
+        },
+        {
+          "strategy": "referer_google",
+          "desc": "帶 Google Referer",
+          "url": "https://www.dubaitrade.ae/",
+          "status": null,
+          "size": 0,
+          "is_challenge": null,
+          "has_content": null,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.dubaitrade.ae', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dubaitrade.ae', port=443) at 0x7d3729e241d0>, 'Connection to www.dubaitrade.ae timed out. (connect timeout=30)'))",
+          "content_hash": null,
+          "snippet": ""
+        },
+        {
+          "strategy": "referer_self",
+          "desc": "帶自身站台 Referer",
+          "url": "https://www.dubaitrade.ae/",
+          "status": null,
+          "size": 0,
+          "is_challenge": null,
+          "has_content": null,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.dubaitrade.ae', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dubaitrade.ae', port=443) at 0x7d372abadee0>, 'Connection to www.dubaitrade.ae timed out. (connect timeout=30)'))",
+          "content_hash": null,
+          "snippet": ""
+        },
+        {
+          "strategy": "firefox_ua",
+          "desc": "Firefox UA＋基礎標頭",
+          "url": "https://www.dubaitrade.ae/",
+          "status": null,
+          "size": 0,
+          "is_challenge": null,
+          "has_content": null,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.dubaitrade.ae', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dubaitrade.ae', port=443) at 0x7d3729fe1ca0>, 'Connection to www.dubaitrade.ae timed out. (connect timeout=30)'))",
+          "content_hash": null,
+          "snippet": ""
+        },
+        {
+          "strategy": "edge_ua",
+          "desc": "Edge UA＋Chrome sec 標頭",
+          "url": "https://www.dubaitrade.ae/",
+          "status": null,
+          "size": 0,
+          "is_challenge": null,
+          "has_content": null,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.dubaitrade.ae', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dubaitrade.ae', port=443) at 0x7d3729fe38c0>, 'Connection to www.dubaitrade.ae timed out. (connect timeout=30)'))",
+          "content_hash": null,
+          "snippet": ""
+        },
+        {
+          "strategy": "safari_ua",
+          "desc": "Safari UA＋基礎標頭",
+          "url": "https://www.dubaitrade.ae/",
+          "status": null,
+          "size": 0,
+          "is_challenge": null,
+          "has_content": null,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.dubaitrade.ae', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.dubaitrade.ae', port=443) at 0x7d3729e26270>, 'Connection to www.dubaitrade.ae timed out. (connect timeout=30)'))",
+          "content_hash": null,
+          "snippet": ""
+        }
+      ],
+      "success": false
+    }
+  ],
+  "success": false,
+  "winning_strategy": null,
+  "data_saved": false
+}
