@@ -1,0 +1,81 @@
+{
+  "port": "algeciras",
+  "name": "阿爾赫西拉斯 APBA",
+  "protection": "F5 WAF",
+  "timestamp": "2026-12-08T05:08:33.508219+00:00",
+  "urls": [
+    {
+      "url": "https://www.apba.es/",
+      "label": "homepage",
+      "attempts": [
+        {
+          "strategy": "direct_chrome",
+          "desc": "直連 Chrome UA＋完整標頭",
+          "url": "https://www.apba.es/",
+          "status": null,
+          "size": 0,
+          "is_challenge": null,
+          "has_content": null,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.apba.es', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.apba.es', port=443) at 0x72279c9de8d0>, 'Connection to www.apba.es timed out. (connect timeout=30)'))",
+          "content_hash": null,
+          "snippet": ""
+        },
+        {
+          "strategy": "session_cookie",
+          "desc": "Session 模式：先拿首頁 cookie 再訪問目標頁",
+          "url": "https://www.apba.es/",
+          "status": null,
+          "size": 0,
+          "is_challenge": null,
+          "has_content": null,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.apba.es', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.apba.es', port=443) at 0x72279c9dee10>, 'Connection to www.apba.es timed out. (connect timeout=30)'))",
+          "content_hash": null,
+          "snippet": ""
+        },
+        {
+          "strategy": "referer_google",
+          "desc": "帶 Google Referer",
+          "url": "https://www.apba.es/",
+          "status": null,
+          "size": 0,
+          "is_challenge": null,
+          "has_content": null,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.apba.es', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.apba.es', port=443) at 0x72279c9df560>, 'Connection to www.apba.es timed out. (connect timeout=30)'))",
+          "content_hash": null,
+          "snippet": ""
+        },
+        {
+          "strategy": "referer_self",
+          "desc": "帶自身站台 Referer",
+          "url": "https://www.apba.es/",
+          "status": null,
+          "size": 0,
+          "is_challenge": null,
+          "has_content": null,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.apba.es', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.apba.es', port=443) at 0x72279c98deb0>, 'Connection to www.apba.es timed out. (connect timeout=30)'))",
+          "content_hash": null,
+          "snippet": ""
+        },
+        {
+          "strategy": "firefox_ua",
+          "desc": "Firefox UA＋基礎標頭",
+          "url": "https://www.apba.es/",
+          "status": 200,
+          "size": 355251,
+          "is_challenge": false,
+          "has_content": true,
+          "error": null,
+          "content_hash": "ea5ce88fdec55afb",
+          "snippet": "<!DOCTYPE html> <html > <head><meta charset=\"utf-8\"> <title>Autoridad Portuaria de la Bahía de Algeciras</title> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <link rel=\"stylesheet\" href=\"https://assets.what3words.com/css/w3w-glyphicon.css\"> <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/lightbox2@2.11.3/dist/css/lightbox.min.css\"> <script src=\"https://code.jquery.com/jquery-3.6.0.min.js\" defer=\"\"></script> <script src=\"https://cdn.jsdelivr.net/npm/lightbox2@2.1"
+        }
+      ],
+      "success": true,
+      "winning_strategy": "firefox_ua",
+      "response_size": 355251,
+      "saved_file": "algeciras_homepage.html"
+    }
+  ],
+  "success": true,
+  "winning_strategy": "firefox_ua",
+  "data_saved": true
+}
