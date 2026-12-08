@@ -1,0 +1,45 @@
+{
+  "port": "dubai",
+  "name": "杜拜 Dubai Trade",
+  "protection": "WAF",
+  "timestamp": "2026-12-08T16:55:46.953188+00:00",
+  "urls": [
+    {
+      "url": "https://www.dubaitrade.ae/",
+      "label": "homepage",
+      "attempts": [
+        {
+          "strategy": "direct_chrome",
+          "desc": "直連 Chrome UA＋完整標頭",
+          "url": "https://www.dubaitrade.ae/",
+          "status": null,
+          "size": 0,
+          "is_challenge": null,
+          "has_content": null,
+          "error": "SSLError: HTTPSConnectionPool(host='www.dubaitrade.ae', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))",
+          "content_hash": null,
+          "snippet": ""
+        },
+        {
+          "strategy": "session_cookie",
+          "desc": "Session 模式：先拿首頁 cookie 再訪問目標頁",
+          "url": "https://www.dubaitrade.ae/",
+          "status": 200,
+          "size": 302020,
+          "is_challenge": false,
+          "has_content": true,
+          "error": null,
+          "content_hash": "f74f13c9a062d8be",
+          "snippet": "<!doctype html> <html lang=\"en-gb\" dir=\"ltr\"> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\"> <meta charset=\"utf-8\"> <meta name=\"robots\" content=\"index, follow\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <meta name=\"generator\" content=\"Joomla! - Open Source Content Management\"> <title>Home</title> <link href=\"//dtcmsnew.cachefly.net/images/favicon.png\" rel=\"icon\" type=\"image/png\"> <link href="
+        }
+      ],
+      "success": true,
+      "winning_strategy": "session_cookie",
+      "response_size": 302020,
+      "saved_file": "dubai_homepage.html"
+    }
+  ],
+  "success": true,
+  "winning_strategy": "session_cookie",
+  "data_saved": true
+}
