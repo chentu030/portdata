@@ -1,0 +1,67 @@
+{
+  "port": "vancouver",
+  "name": "溫哥華 VFPA",
+  "protection": "Cloudflare",
+  "timestamp": "2026-12-17T08:36:57.823724+00:00",
+  "urls": [
+    {
+      "url": "https://www.portvancouver.com/",
+      "label": "homepage",
+      "attempts": [
+        {
+          "strategy": "direct_chrome",
+          "desc": "直連 Chrome UA＋完整標頭",
+          "url": "https://www.portvancouver.com/",
+          "status": 403,
+          "size": 3055,
+          "is_challenge": true,
+          "has_content": false,
+          "error": null,
+          "content_hash": "10f73b9bb486759b",
+          "snippet": "\u0013�\u0016\u0000d�_��~\u0019�bgZ\u0012@@Л�����\b(��{\u0016�a=,�KW�گ�t9\\�k'N\u0016��n\u0017��&�N\"\"\u0016m:U-1DB\"e\"!TB�nsd]��\u0011\u0007���➊\u0012��럸���U�~�@�^�ٗ]�\u0005�i�\u0016��C״��X�k���nEL\u0005ME�\"q�� ��n݀�s\u0005y\u0019�4��%����\u0006\u0011�8�����,>�����\u0016E9�\u0003{�\u001a\u0006���^�3��-֣�\u000fm|\u0017�O|\u0016[\u0006aC�Ԇ��^���'�̂6����ǒ�\u0014e\u0001�\b� �M\u0000�z ���Ф�\u0015P��\u0013Wl/Xtv2&�:VW4n\bPлХXܶU�����G5�>,� �n ��2\u0017���m[�\u0014�Ѵ/\bnL �J���%y\u0014�\u0001i\u0000 �\u000e\u0000��S\u0016\b��(K��\b���[o�u��\u000e%�P�\u0019�s�Q�ò��e� �u xE\u001b�s\u001b�vu\u0012dpg\u0005<� �����\u0011m�))��� *\u0019M�\u0004��Mw3�w���w]=\u0004� �6�\u0000�,i�\u0016�-�$\u0013@� �v�c�_m�pK|�/�MM\u0017�\u0018�B�d��U\u0005\u0001J e�ä�T�7 ��,���\u0004Q ��<[\u0018�W��b&\u0001؃6�]D\u0003 �-�:q�b��m��n"
+        },
+        {
+          "strategy": "session_cookie",
+          "desc": "Session 模式：先拿首頁 cookie 再訪問目標頁",
+          "url": "https://www.portvancouver.com/",
+          "status": 200,
+          "size": 54886,
+          "is_challenge": false,
+          "has_content": true,
+          "error": null,
+          "content_hash": "da1755797c3e6dd2",
+          "snippet": "���\u0010EU��\"�j=\\\u0014\u0012�\u0001�HY8\u0011\u00187��������y'ѹ�'/5\u0002\u001b\u0000w��]��mlɋdy���\u0002�C\u0012j\u0010�\u0001�\u0017�=��&�߲�%�Ѽ�\u0004��~����+�Pܴ��n?��L�0�<\u001a�\u0016ҟ\u00124���Zf��䐐��\u00013\u000f\u0011�\u00012 \u0019���\u001b�j �\u001a9TK z$� �@ͬ@�꺫{\u00146� )��ν\u0001� ��2 ����1ÌM�n \"`�9\u0003��A��׾r��%P�d�����\u0011�����O�\u0002M\u0002��{f\u0002�;����~U�?����K� �2dc�L�net��_�\u0013F�'..'��\u0010�1f{U*�1⇕�Ѩ\u0003/E@6�Tj��D_�� �4M� ����Vs\u001bD�Cx���P��kv$�\u0018' *b�\u0004\u00013W�E \u0006���3�\u0011�\b��N��a����v��\u000fa���sۍ�s㿋V3���, \u0000�\u00180�P���\u0018��\u0014ZRF0_�\u0016�J�\u0017������ �c����?���]�~ѿ��_�����/��x�|��ϟwa��I�t����� �\u0016Mx��ԣ��/_o��v��[��\u0017����q)y�9�/��^�?,�K\u0011�{q@������_�^>�^�z�"
+        }
+      ],
+      "success": true,
+      "winning_strategy": "session_cookie",
+      "response_size": 54886,
+      "saved_file": "vancouver_homepage.html"
+    },
+    {
+      "url": "https://ehub.portvancouver.com/GPSDashboard",
+      "label": "gps_dashboard",
+      "attempts": [
+        {
+          "strategy": "direct_chrome",
+          "desc": "直連 Chrome UA＋完整標頭",
+          "url": "https://ehub.portvancouver.com/GPSDashboard",
+          "status": 200,
+          "size": 9171,
+          "is_challenge": false,
+          "has_content": true,
+          "error": null,
+          "content_hash": "2c1b40900a5380bb",
+          "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <base href=\"/GPSDashboard/\" /> <script src=\"_content/Telerik.UI.for.Blazor/js/telerik-blazor.js\" defer></script> <link rel=\"stylesheet\" href=\"css/bootstrap/bootstrap.min.css\" /> <link rel=\"stylesheet\" href=\"_content/Telerik.UI.for.Blazor/css/kendo-theme-default/all.css\" /> <link rel=\"stylesheet\" href=\"css/three-dots.m"
+        }
+      ],
+      "success": true,
+      "winning_strategy": "direct_chrome",
+      "response_size": 9171,
+      "saved_file": "vancouver_gps_dashboard.html"
+    }
+  ],
+  "success": true,
+  "winning_strategy": "direct_chrome",
+  "data_saved": true
+}
