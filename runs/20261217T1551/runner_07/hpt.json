@@ -1,0 +1,67 @@
+{
+  "port": "hpt",
+  "name": "林查班 HPT (Hutchison)",
+  "protection": "Cloudflare",
+  "timestamp": "2026-12-17T15:59:35.077545+00:00",
+  "urls": [
+    {
+      "url": "https://hutchisonports.co.th/",
+      "label": "homepage",
+      "attempts": [
+        {
+          "strategy": "direct_chrome",
+          "desc": "直連 Chrome UA＋完整標頭",
+          "url": "https://hutchisonports.co.th/",
+          "status": 200,
+          "size": 27624,
+          "is_challenge": false,
+          "has_content": true,
+          "error": null,
+          "content_hash": "224fab932c0af486",
+          "snippet": "#f�\u0010Ee��+ �f�\u0000h�,��� ��\u0001�l��|����,Uu���_�� �\u0004@�ei�ۖ۞�o-yzf��.�\u0004E�I\u0002 ����_m�*����� ��F���������\u0002��ՔA1I��5���W 'd� Nq�\u0000�\u0015��4����_���ٓB�!�~��.+pC���T7�s�|\u0014`(�P\u0000� RR\u0001\u0012,HI����\u0001B4H�6DI6%Qc:\u000e\u0015<C� ���\u001a����96�� 945�M��Aި�jCH}9�MQ����X���T\u0004�D�M��P����\u0011\u0010 m8�Ce,���qXKQ@\u001a��5��~mwQDB��3��^C�� 3�1��\u0000��#�c��v�~ҍ)R����\u0006v\u0019��t�Hz�q0f\b\u0010 \u0004\b�(\u0001��<� �WQ������l���\u0002N\u001a۵�\\ <wx� W1<Y�\u0012}7 x�,\u0000L\u0013d딥�7\u0016�S���:�ZN�\u0016'?!�XZp� p � �9LoMr۲a�p;w��]���� �\u000fb;w��\u0002���s�j9�Ն�e�e��\u0004J^�:>w�� ȿ5_4O� \u0017~\u000e�b�)Y���Y��⸔�7\u0005+_&��|�������0�WR[�ҳ"
+        }
+      ],
+      "success": true,
+      "winning_strategy": "direct_chrome",
+      "response_size": 27624,
+      "saved_file": "hpt_homepage.html"
+    },
+    {
+      "url": "https://online.hutchisonports.co.th",
+      "label": "online_service",
+      "attempts": [
+        {
+          "strategy": "direct_chrome",
+          "desc": "直連 Chrome UA＋完整標頭",
+          "url": "https://online.hutchisonports.co.th",
+          "status": 403,
+          "size": 5939,
+          "is_challenge": true,
+          "has_content": false,
+          "error": null,
+          "content_hash": "6c92dd8173a49abd",
+          "snippet": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-mo7fsssMHZ6S05IeLt6xd1&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s"
+        },
+        {
+          "strategy": "session_cookie",
+          "desc": "Session 模式：先拿首頁 cookie 再訪問目標頁",
+          "url": "https://online.hutchisonports.co.th",
+          "status": 200,
+          "size": 33731,
+          "is_challenge": false,
+          "has_content": true,
+          "error": null,
+          "content_hash": "884c5ce5d1c56645",
+          "snippet": "<!DOCTYPE html> <html class=\"no-js page-13 app-HPT-SUPER-APP114\" lang=\"en\" > <head> <meta http-equiv=\"x-ua-compatible\" content=\"IE=edge\" /> <meta charset=\"utf-8\"> <title>HPT Digital Platform</title> <base href=\"/hptpcs/\" /> <link rel=\"stylesheet\" href=\"/i/app_ui/css/Core.min.css?v=24.2.15\" type=\"text/css\" /> <link rel=\"stylesheet\" href=\"/i/app_ui/css/Theme-Standard.min.css?v=24.2.15\" type=\"text/css\" /> <link rel=\"stylesheet\" href=\"/i/libraries/font-apex/2.4/css/font-apex.min.css?v=24"
+        }
+      ],
+      "success": true,
+      "winning_strategy": "session_cookie",
+      "response_size": 33731,
+      "saved_file": "hpt_online_service.html"
+    }
+  ],
+  "success": true,
+  "winning_strategy": "session_cookie",
+  "data_saved": true
+}
