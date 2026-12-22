@@ -1,0 +1,1164 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang chủ - ePort</title>
+
+    <link href="/Content/content/genaral?v=2xzDbEd1SLVBRCFHiA_GyVCNs5q0J7XyAFQ9rYgn1qk1" rel="stylesheet"/>
+
+    <link href="/Content/devextreme?v=4daox5jZNlmi1qAR2RgTeXy8wKleKxeR--5Du9uSdcA1" rel="stylesheet"/>
+
+    
+
+    <script src="/bundles/scripts/topjs?v=WLSK8_-M22lAdFPWs10yX7aPHJ_dymnZE_gE9femmXQ1"></script>
+
+    <script src="/bundles/scripts/cldr?v=xtNW7p3eF4MfeD4S0dCdXqHy6jxfYqkspVQAoCZgZYQ1"></script>
+
+    <script src="/bundles/scripts/globalize?v=V6fpSpQBqYQczp093twAPH_WuQl-P3gstTwG17BThBc1"></script>
+
+    <script src="/bundles/scripts/devextreme?v=k3tM0-Emm71b3bf5Pck7mD6HDq2SHE3aZbj34PAJl9M1"></script>
+
+
+    <script src="/Scripts/eport/app-constants.js?v=3.2.21.251"></script>
+    <link rel="stylesheet" href="/Content/landing/style.css?v=3.2.21.251" />
+</head>
+<body>
+    <div id="blockUI">
+        <div class="dx-loadpanel-content" style="width: 140px; top: calc(50vh - 35px); left: calc(50vw - 70px); position: fixed;">
+            <div class="dx-loadpanel-content-wrapper">
+                <div class="dx-loadpanel-indicator dx-loadindicator dx-widget">
+                    <div class="dx-loadindicator-wrapper">
+                        <div class="dx-loadindicator-content">
+                            <div class="dx-loadindicator-icon">
+                                <div class="dx-loadindicator-segment dx-loadindicator-segment7"></div>
+                                <div class="dx-loadindicator-segment dx-loadindicator-segment6"></div>
+                                <div class="dx-loadindicator-segment dx-loadindicator-segment5"></div>
+                                <div class="dx-loadindicator-segment dx-loadindicator-segment4"></div>
+                                <div class="dx-loadindicator-segment dx-loadindicator-segment3"></div>
+                                <div class="dx-loadindicator-segment dx-loadindicator-segment2"></div>
+                                <div class="dx-loadindicator-segment dx-loadindicator-segment1"></div>
+                                <div class="dx-loadindicator-segment dx-loadindicator-segment0"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dx-loadpanel-message">Đang tải dữ liệu...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="teport-landing" lang="vi" data-sys-authen="LOCAL" data-app-root="/">
+        <a href="#landing-main" class="landing-skip-link">
+            <span data-i18n="0">Đến nội dung chính</span>
+        </a>
+
+        <div class="landing-sticky-header">
+            <app-landing-header>
+                <header class="landing-header">
+                    <div class="landing-header-inner">
+                        <a href="/" aria-label="Tổng Công ty Tân Cảng Sài Gòn" data-i18n-label="21">
+                            <img src="/Images/landing/logo-snp-white.png" width="269" height="72" class="landing-logo" alt="Tổng Công ty Tân Cảng Sài Gòn" />
+                        </a>
+
+                        <div class="landing-header-actions">
+                                <a class="landing-button landing-header-login landing-button-light" href="#login" data-link="login">
+                                    <span data-i18n="1">Đăng nhập</span>
+                                </a>
+
+                            <div class="landing-language" aria-busy="false">
+                                <button type="button" aria-controls="landing-language-options" class="landing-language-trigger" aria-label="Ngôn ngữ" aria-expanded="false" data-i18n-label="22">
+                                    <img alt="" width="32" height="32" src="/Images/landing/flag-vn.png" />
+                                    <img src="/Images/landing/chevron-light.svg" alt="" width="24" height="24" class="landing-language-chevron" />
+                                </button>
+                                <div id="landing-language-options" class="landing-language-panel" aria-label="Ngôn ngữ" hidden data-i18n-label="23">
+                                    <button type="button" class="landing-language-option" aria-pressed="false">
+                                        <img alt="" width="32" height="32" src="/Images/landing/flag-en.png" />
+                                        <span><span data-i18n="2">English</span></span>
+                                    </button>
+                                    <button type="button" class="landing-language-option is-selected" aria-pressed="true">
+                                        <img alt="" width="32" height="32" src="/Images/landing/flag-vn.png" />
+                                        <span><span data-i18n="3">Tiếng Việt</span></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+            </app-landing-header>
+        </div>
+
+        <main id="landing-main">
+            
+
+
+<app-hero-lookup>
+    <section aria-labelledby="landing-hero-title" class="landing-hero">
+        <img src="/Images/landing/hero.png" alt="" fetchpriority="high" class="landing-hero-image" />
+        <div class="landing-hero-shade"></div>
+        <div class="landing-container landing-hero-copy">
+            <h1 id="landing-hero-title">
+                <span data-i18n="4">ePort - Cổng dịch vụ cảng điện tử Tân Cảng Sài Gòn</span>
+            </h1>
+            <p class="landing-hero-subtitle">
+                <span data-i18n="5">Tra cứu, khai báo, giao dịch thuận tiện trên một nền tảng</span>
+            </p>
+            <dl class="landing-metrics">
+                <div>
+                    <dt><span data-i18n="6">50+</span></dt>
+                    <dd><span data-i18n="7">Hãng tàu, Đại lý hãng tàu</span></dd>
+                </div>
+                <div>
+                    <dt><span data-i18n="8">26,000+</span></dt>
+                    <dd><span data-i18n="9">Người dùng</span></dd>
+                </div>
+                <div>
+                    <dt><span data-i18n="10">24/7</span></dt>
+                    <dd><span data-i18n="11">Trực tuyến</span></dd>
+                </div>
+            </dl>
+            <div class="landing-hero-actions">
+                    <a class="landing-button landing-button-light" href="#login" data-link="login">
+                        <span data-i18n="12">Đăng nhập</span>
+                    </a>
+                    <button type="button" class="landing-hero-guide" data-link="guide">
+                        <span><span data-i18n="13">Chưa có tài khoản?</span></span>
+                        <img src="/Images/landing/arrow-right-white.svg" alt="" width="16" height="16" />
+                    </button>
+            </div>
+        </div>
+    </section>
+</app-hero-lookup>
+
+<app-quick-services>
+    <section id="landing-services" aria-labelledby="landing-services-title" class="landing-container landing-services">
+        <div class="landing-section-heading">
+            <span class="landing-section-tag">
+                <span data-i18n="14">Truy cập nhanh</span>
+            </span>
+            <h2 id="landing-services-title" class="landing-heading">
+                <span data-i18n="15">Dịch vụ ePort</span>
+            </h2>
+            <p class="landing-section-description">
+                <span data-i18n="16">Tra cứu thông tin, check-in và thanh toán nhanh chóng.</span>
+            </p>
+        </div>
+        <div class="landing-service-filters" role="tablist" aria-label="Nhóm dịch vụ ePort">
+            <button type="button" class="landing-filter-pill is-active" data-service-filter="all" role="tab" aria-selected="true">
+                <span data-i18n="35">Tất cả</span>
+            </button>
+            <button type="button" class="landing-filter-pill" data-service-filter="utility" role="tab" aria-selected="false">
+                <span data-i18n="36">Tiện ích</span>
+            </button>
+            <button type="button" class="landing-filter-pill" data-service-filter="lookup" role="tab" aria-selected="false">
+                <span data-i18n="37">Tra cứu</span>
+            </button>
+            <button type="button" class="landing-filter-pill" data-service-filter="billing" role="tab" aria-selected="false">
+                <span data-i18n="38">Thanh toán &amp; Hóa đơn</span>
+            </button>
+        </div>
+
+        <div class="landing-service-grid" aria-label="Dịch vụ ePort" data-i18n-label="24" data-eport-new-urls="{&quot;ships&quot;:&quot;https://eport-new.saigonnewport.com.vn/search/vessel-info&quot;}">
+            <!-- TIỆN ÍCH -->
+            <a class="landing-service-card" href="/CheckIn" data-service="CheckIn" data-category="utility">
+                <span class="landing-service-icon">
+                    <img alt="" width="24" height="24" src="/Images/landing/check-in.svg" />
+                </span>
+                <span><span data-i18n="18">Check-In Giao/nhận</span></span>
+                <img src="/Images/landing/service-arrow.svg" alt="" width="16" height="16" />
+            </a>
+            <a class="landing-service-card" href="/Eir" data-service="Eir" data-category="utility">
+                <span class="landing-service-icon">
+                    <img alt="" width="24" height="24" src="/Images/landing/eir.svg" />
+                </span>
+                <span><span data-i18n="17">Tải EIR điện tử</span></span>
+                <img src="/Images/landing/service-arrow.svg" alt="" width="16" height="16" />
+            </a>
+
+            <!-- TRA CỨU -->
+            <a class="landing-service-card" href="/HazadousMasterInfo" data-service="HazadousMasterInfo" data-category="lookup">
+                <span class="landing-service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#113a76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                </span>
+                <span><span data-i18n="39">Thông tin hàng hóa nguy hiểm</span></span>
+                <img src="/Images/landing/service-arrow.svg" alt="" width="16" height="16" />
+            </a>
+            <a class="landing-service-card" href="/FullContDeliveryInfo" data-service="FullContDeliveryInfo" data-category="lookup">
+                <span class="landing-service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#113a76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" />
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                        <line x1="12" y1="22.08" x2="12" y2="12" />
+                        <polyline points="16 18 18 20 22 16" />
+                    </svg>
+                </span>
+                <span><span data-i18n="40">Tình trạng container hàng xuất</span></span>
+                <img src="/Images/landing/service-arrow.svg" alt="" width="16" height="16" />
+            </a>
+            <a class="landing-service-card" href="/ContainerInformation" data-service="ContainerInformation" data-category="lookup">
+                <span class="landing-service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#113a76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="6" width="20" height="12" rx="2" />
+                        <line x1="7" y1="6" x2="7" y2="18" />
+                        <line x1="12" y1="6" x2="12" y2="18" />
+                        <line x1="17" y1="6" x2="17" y2="18" />
+                    </svg>
+                </span>
+                <span><span data-i18n="41">Thông tin container</span></span>
+                <img src="/Images/landing/service-arrow.svg" alt="" width="16" height="16" />
+            </a>
+            <a class="landing-service-card" href="https://eport-new.saigonnewport.com.vn/search/vessel-info" data-service="Ships" data-category="lookup">
+                <span class="landing-service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#113a76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                        <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76" />
+                        <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" />
+                        <path d="M12 10v4" />
+                        <path d="M12 2v3" />
+                    </svg>
+                </span>
+                <span><span data-i18n="42">Thông tin tàu/ chuyến</span></span>
+                <img src="/Images/landing/service-arrow.svg" alt="" width="16" height="16" />
+            </a>
+            <a class="landing-service-card" href="/TransportationInfo" data-service="TransportationInfo" data-category="lookup">
+                <span class="landing-service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#113a76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="1" y="4" width="14" height="11" rx="1" />
+                        <polygon points="15 8 19 8 22 11 22 15 15 15 15 8" />
+                        <circle cx="5.5" cy="18" r="2" />
+                        <circle cx="18.5" cy="18" r="2" />
+                    </svg>
+                </span>
+                <span><span data-i18n="43">Thông tin vận chuyển</span></span>
+                <img src="/Images/landing/service-arrow.svg" alt="" width="16" height="16" />
+            </a>
+            <a class="landing-service-card" href="/ANCB" data-service="ANCB" data-category="lookup">
+                <span class="landing-service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#113a76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                </span>
+                <span><span data-i18n="44">Vi phạm an ninh cảng biển</span></span>
+                <img src="/Images/landing/service-arrow.svg" alt="" width="16" height="16" />
+            </a>
+
+            <!-- THANH TOÁN VÀ HOÁ ĐƠN -->
+            <a class="landing-service-card" href="/PaymentList/Index" data-service="PaymentList/Index" data-category="billing">
+                <span class="landing-service-icon">
+                    <img alt="" width="24" height="24" src="/Images/landing/payment.svg" />
+                </span>
+                <span><span data-i18n="19">Thanh toán dịch vụ</span></span>
+                <img src="/Images/landing/service-arrow.svg" alt="" width="16" height="16" />
+            </a>
+            <a class="landing-service-card" href="/DownloadInvoice" data-service="DownloadInvoice" data-category="billing">
+                <span class="landing-service-icon">
+                    <img alt="" width="24" height="24" src="/Images/landing/eir.svg" />
+                </span>
+                <span><span data-i18n="20">Tải hóa đơn điện tử</span></span>
+                <img src="/Images/landing/service-arrow.svg" alt="" width="16" height="16" />
+            </a>
+            <a class="landing-service-card" href="/InvoiceConversion/InvoiceConversion" data-service="InvoiceConversion/InvoiceConversion" data-category="billing">
+                <span class="landing-service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#113a76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="17 1 21 5 17 9" />
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                        <polyline points="7 23 3 19 7 15" />
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                    </svg>
+                </span>
+                <span><span data-i18n="45">Chuyển đổi hóa đơn</span></span>
+                <img src="/Images/landing/service-arrow.svg" alt="" width="16" height="16" />
+            </a>
+        </div>
+    </section>
+</app-quick-services>
+
+<section id="landing-notifications" aria-labelledby="landing-noti-title" class="landing-container landing-notifications">
+    <div class="landing-noti-toolbar">
+        <div class="landing-section-heading">
+            <span class="landing-section-tag">
+                <span data-i18n="26">Thông báo</span>
+            </span>
+            <h2 id="landing-noti-title" class="landing-heading">
+                <span data-i18n="27">Bảng tin ePort</span>
+            </h2>
+            <p class="landing-section-description">
+                <span data-i18n="28">Cập nhật thông báo vận hành, hướng dẫn và chính sách mới nhất.</span>
+            </p>
+        </div>
+
+        
+        <form class="landing-search-box" role="search" autocomplete="off" onsubmit="return false;">
+            <input id="text_search" name="notification-search" maxlength="500" type="text" autocomplete="off" class="landing-search-input" placeholder="Nhập nội dung cần tìm..." data-i18n-placeholder="29" />
+            <button id="btnSearchNoti" type="button" onclick="onClickSearch()" class="landing-search-btn" aria-label="Tìm kiếm">
+                <i class="fa fa-search" aria-hidden="true"></i>
+            </button>
+        </form>
+    </div>
+
+</section>
+
+<div class="zalo-chat-widget-container">
+    <div class="tooltip">Để được hỗ trợ xin quý khách vui lòng chọn "Chat bằng Zalo", KHÔNG chọn “Chat Nhanh”</div>
+    <div class="zalo-chat-widget" data-oaid="401080262646260631" data-welcome-message="Rất vui khi được hỗ trợ bạn!" data-autopopup="0" data-width="300" data-height="500" title="Nhấn để chat với chúng tôi trên Zalo"></div>
+</div>
+<script src="https://sp.zalo.me/plugins/sdk.js"></script>
+<style>
+    .zalo-chat-widget {
+        bottom: 85px !important;
+        right: 35px !important;
+    }
+
+    .zalo-chat-widget-container {
+        border: none;
+        visibility: visible;
+        bottom: 85px;
+        right: 35px;
+        position: fixed;
+        width: 60px;
+        height: 60px;
+        z-index: 2147483644;
+    }
+
+        .zalo-chat-widget-container .tooltip {
+            font-size: large;
+            visibility: hidden;
+            background-color: white;
+            color: #0f0f0f;
+            font-weight: 600;
+            text-align: center;
+            padding: 5px 10px;
+            border-radius: 5px;
+            position: absolute;
+            bottom: -15%;
+            left: -5px;
+            transform: translate(-100%,-50%);
+            white-space: nowrap;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .zalo-chat-widget-container:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+</style>
+
+<script>
+    // Ảnh thông báo lỗi -> thay bằng ảnh mặc định (data-fallback-src), không dùng onerror inline
+    (function () {
+        function useFallback(img) {
+            var fallback = img.getAttribute('data-fallback-src');
+            if (fallback && img.getAttribute('src') !== fallback) {
+                img.setAttribute('src', fallback);
+            }
+        }
+
+        document.addEventListener('error', function (e) {
+            if (e.target && e.target.tagName === 'IMG') {
+                useFallback(e.target);
+            }
+        }, true);
+
+        // Ảnh đã lỗi trước khi đoạn script này chạy
+        Array.prototype.forEach.call(document.querySelectorAll('img[data-fallback-src]'), function (img) {
+            if (img.complete && img.naturalWidth === 0) {
+                useFallback(img);
+            }
+        });
+    })();
+
+    function onExpend(id) {
+        var myCollapse = document.getElementById(id + 'div');
+        var content = document.getElementById(id + 'span-content');
+        var btn = document.getElementById(id);
+        var icon = btn ? btn.querySelector('i.fa') : null;
+        if (!myCollapse) return;
+
+        var isEn = document.documentElement.lang === 'en';
+        if (myCollapse.style.display === "none" || myCollapse.style.display === "") {
+            myCollapse.style.display = "block";
+            if (icon) {
+                icon.classList.remove("fa-angle-down");
+                icon.classList.add("fa-angle-up");
+            }
+            if (content) content.textContent = isEn ? "Collapse" : "Rút gọn";
+        } else {
+            myCollapse.style.display = "none";
+            if (icon) {
+                icon.classList.remove("fa-angle-up");
+                icon.classList.add("fa-angle-down");
+            }
+            if (content) content.textContent = isEn ? "View details" : "Xem chi tiết";
+        }
+    }
+
+    function onClickSearch() {
+        var homeUrl = '/';
+        var myText = document.getElementById('text_search').value;
+        if (myText && myText.trim() !== '') {
+            myText = myText.trim();
+            if (myText.length > 500) {
+                myText = myText.substring(0, 500);
+            }
+            var sep = homeUrl.indexOf('?') === -1 ? '?' : '&';
+            window.location.href = homeUrl + sep + "page=1&search=" + encodeURIComponent(myText);
+        } else {
+            window.location.href = homeUrl;
+        }
+    }
+
+    $("#text_search").keyup(function (event) {
+        if (event.keyCode === 13) {
+            $("#btnSearchNoti").click();
+        }
+    });
+</script>
+
+        </main>
+
+        <footer id="landing-footer" class="landing-footer">
+            <div class="landing-container">
+                <div class="landing-footer-top">
+                    <div class="landing-footer-brand">
+                        <div class="landing-footer-logo">
+                            <span class="landing-footer-emblem-wrap">
+                                <img src="/Images/logoSNP-TCT.PNG" alt="Tổng Công ty Tân Cảng Sài Gòn" class="landing-footer-emblem" />
+                            </span>
+                            <div class="landing-footer-brand-name">
+                                <span class="landing-footer-brand-vi">TỔNG CÔNG TY TÂN CẢNG SÀI GÒN</span>
+                                <span class="landing-footer-brand-en">SAIGON NEWPORT CORPORATION</span>
+                            </div>
+                        </div>
+                        <p class="landing-footer-desc">
+                            <span data-i18n="61">Hệ thống ePort - Cổng dịch vụ cảng điện tử của Tổng Công ty Tân Cảng Sài Gòn,</span><br />
+                            <span data-i18n="62">Kết nối và phục vụ khách hàng.</span>
+                        </p>
+                    </div>
+
+                    <div class="landing-footer-contact-col">
+                        <h3 class="landing-footer-heading"><span data-i18n="63">Liên hệ</span></h3>
+                        <ul class="landing-footer-contact-list">
+                            <li>
+                                <span class="landing-footer-icon-badge" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                    </svg>
+                                </span>
+                                <span><span data-i18n="64">Hotline (24/7):</span> <a href="tel:18001188"><strong>1800 1188</strong></a></span>
+                            </li>
+                            <li>
+                                <span class="landing-footer-icon-badge" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                    </svg>
+                                </span>
+                                <span>Email: <a href="mailto:ttcskh@saigonnewport.com.vn"><strong>ttcskh@saigonnewport.com.vn</strong></a></span>
+                            </li>
+                            <li class="is-multiline">
+                                <span class="landing-footer-icon-badge" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                                        <circle cx="12" cy="10" r="3" />
+                                    </svg>
+                                </span>
+                                <span>
+                                    <span data-i18n="65">722 Điện Biên Phủ, Phường Thạnh Mỹ Tây,</span><br />
+                                    <span data-i18n="66">Thành phố Hồ Chí Minh, Việt Nam</span>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr class="landing-footer-divider" />
+
+                <div class="landing-footer-bottom">
+                    <div class="landing-footer-copy">
+                        © 2026 <span data-i18n="67">Tổng Công ty Tân Cảng Sài Gòn. Bảo lưu mọi quyền.</span>
+                    </div>
+                    <div class="landing-footer-meta">
+                        <span class="landing-footer-pill">
+                            <span class="landing-footer-dot" aria-hidden="true"></span>
+                            <span>Online: <strong>2297</strong></span>
+                        </span>
+                        <span class="landing-footer-pill">
+                            <span>Version: <strong>3.2.21.251</strong></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Modal hosting real _Login.cshtml (includes Keycloak, Captcha, #changeSiteModel, and 4 security popups) -->
+    <div class="modal fade" id="landing-login-modal" tabindex="-1" aria-labelledby="landing-login-modal-label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content landing-login-card">
+                <div class="landing-login-emblem">
+                    <img src="/Images/logoSNP-TCT.PNG" alt="Saigon Newport" />
+                </div>
+                <button type="button" class="landing-login-close" data-bs-dismiss="modal" data-dismiss="modal" aria-label="Đóng">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+                <div class="landing-login-header">
+                    <p class="landing-login-eyebrow"><span data-i18n="46">CỔNG DỊCH VỤ CẢNG ĐIỆN TỬ</span></p>
+                    <h2 class="landing-login-title" id="landing-login-modal-label"><span data-i18n="33">Đăng nhập ePort</span></h2>
+                    <p class="landing-login-subtitle"><span data-i18n="47">Truy cập tài khoản để sử dụng đầy đủ dịch vụ ePort</span></p>
+                </div>
+                <div class="modal-body landing-login-body">
+                    
+<div class="card">
+    <input data-val="true" data-val-required="The Username field is required." id="Username" name="Username" type="hidden" value="" />
+    <div class="card-header">
+            <b>Đăng nhập</b>
+    </div>
+    <div class="card-body">
+                <form action="/Home/LoginSubmit" id="LoginForm" method="post" novalidate="novalidate">
+                    <input name="__RequestVerificationToken" type="hidden" value="P1Rrl3cvMKCmSydVDGcWlidgEtmo2DKaeCl-8P83OWk-zgKqIv0CseUipupDf_pot0JUvfBB9Igyt2GIgoog4p0tZloA7_9kXj1pvLTBaxk1" />
+                    <div>
+                        <label for="txtUserName">Tài khoản</label>
+                        <input class="form-control text-box single-line" data-val="true" data-val-required="The Username field is required." id="Username" name="Username" type="text" value="" />
+                        <span class="field-validation-valid text-danger" data-valmsg-for="Username" data-valmsg-replace="true"></span>
+                    </div>
+                    <div>
+                        <label for="txtPassword">Mật khẩu</label>
+                        <input class="form-control" data-val="true" data-val-required="The Password field is required." id="Password" name="Password" type="password" />
+                        <span class="field-validation-valid text-danger" data-valmsg-for="Password" data-valmsg-replace="true"></span>
+                    </div>
+                        <div class="form-group">
+                            <label for="cmbSite">Khu vực giao nhận Container</label>
+                            <select class="form-control" data-val="true" data-val-required="Bạn chưa chọn Khu vực giao nhận Container!" id="SiteId" name="SiteId"><option value=""></option>
+<option value="CTL">C&#225;t L&#225;i</option>
+<option value="GNL">C&#225;t L&#225;i Giang Nam</option>
+<option value="THP">T&#226;n Cảng Hiệp Phước</option>
+<option value="TOT">TCTT</option>
+</select>
+                            <span class="field-validation-valid" data-valmsg-for="SiteId" data-valmsg-replace="true" style="color : red; font-size : 13px"></span>
+                        </div>
+                    
+                    
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-12" style="text-align: center; margin-top: 5px">
+                                <input type="submit" class="btn btn-primary" value="Đăng nhập" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-12" style="text-align:center; font-size: 9pt">
+                                <a id="btnForgetPass" href="/Home/ForgotPassword">Quên mật khẩu?</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+    </div>
+</div>
+    <div class="modal fade" tabindex="-1" role="dialog" id="changeSiteModel">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title">Khu vực giao nhận Container</h6>
+                    <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <select class="form-control" id="ChangeSiteId" name="SiteId"><option value="CTL">C&#225;t L&#225;i</option>
+<option value="GNL">C&#225;t L&#225;i Giang Nam</option>
+<option value="THP">T&#226;n Cảng Hiệp Phước</option>
+<option value="TOT">TCTT</option>
+</select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Đóng</button>
+                    <button onclick="onChangeSite()" class="btn btn-primary">Đồng ý</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<script>DevExpress.config({"serverDecimalSeparator":"."});DevExpress.aspnet.setTemplateEngine();</script><div id="popup-add-email-account-management"></div><script type="text/html" id="popup-add-email-account-management-contentTemplate">
+            <div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group">
+            <p>
+                Xin chào: <strong> </strong> <br>
+                <span id="messageChangesite">Vui lòng nhập 1 email khi đăng nhập lần đầu để bảo mật tài khoản, tránh việc bị người khác lấy cắp thông tin tài khoản</span>
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-11">
+        <div class="form-group">
+            <label>Email mới<span style="color: red"> (*)</span></label>
+            <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxTextBox",{"mode":"email","placeholder":"Vui lòng nhập 1 email"},arguments[0])%><%}("txtRegisterEmail")%>
+        </div>
+    </div>
+
+    <div class="col-md-1 form-group">
+        <i class="fa fa-info-circle" id="iconInfoEmailHome" style="margin-top: 6%;color: #337ab7;"></i>
+        <div id="tooltipEmailHome"></div>
+    </div>
+</div>
+
+<div class="row hidden" id="otp-group" >
+    <div class="col-md-11">
+        <div class="form-group">
+            <label>OTP<span style="color: red"> (*)</span></label>
+            <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxTextBox",{"placeholder":"Nhập mã OTP gửi về email"},arguments[0])%><%}("txtOTPAddMailManageHome")%>
+        </div>
+    </div>
+</div>
+
+<div class="row hidden">
+    <div class="col-md-11">
+        <div class="form-group">
+            <label>Tài khoản<span style="color: red"> (*)</span></label>
+            <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxTextBox",{"value":null},arguments[0])%><%}("txtUserNameAddMailManage")%>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="form-group">
+        <div class="col-md-7">
+            <label>Captcha<span style="color: red"> (*)</span></label>
+            <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxTextBox",{"placeholder":"Nhập mã captcha"},arguments[0])%><%}("txtCaptchaAddMailManageHome")%>
+        </div>
+        <div class="col-md-4">
+            <img id="captchaImageAddMailHome"
+                 style="padding-top: 13%; width: 80%"
+                 onclick="reloadCaptchaAddMail()" />
+        </div>
+        <div class="col-md-1">
+            <button type="button" id="refreshCaptchaAddMail" onclick="reloadCaptchaAddMail()" style="margin-top: 50%;margin-left: -100%;">
+                <i class="fa fa-refresh"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12" style="text-align:right">
+        <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxButton",{"width":"100px","text":"Gửi OTP","type":"default","onClick":onSendOTPAddMailManage},arguments[0])%><%}("btnPopup_SendOTP_AddMailManage")%>
+
+        <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxButton",{"width":"100px","text":"Xác nhận","type":"default","visible":false,"onClick":onConfirmAddMailManage},arguments[0])%><%}("btnPopup_ConfirmAddMailManage")%>
+
+        <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxButton",{"width":"100px","text":"Đóng","type":"normal","onClick":onClosePopupAddMailManage},arguments[0])%><%}("btnPopupAddMail_Close")%>
+    </div>
+</div>
+
+<script>
+    function reloadCaptchaAddMail() {
+        var img = document.getElementById("captchaImageAddMailHome");
+        var url = '/Home/GenerateCaptcha?captchaType=AddMailManage';
+        url = url + "&t=" + new Date().getTime();
+        img.src = url;
+    }
+</<% %>script>
+
+<style>
+    .dx-popup-title {
+        background-color: #337ab7;
+        border-color: #2d6da3;
+        color: #fff;
+    }
+
+    .custom-tooltip {
+        display: none;
+        position: absolute;
+        background-color: #333;
+        color: white;
+        padding: 5px;
+        border-radius: 5px;
+    }
+
+    .hidden {
+        display: none;
+    }
+    .custom-tooltip {
+        display: none;
+        position: absolute;
+        background-color: #333;
+        color: white;
+        padding: 5px;
+        border-radius: 5px;
+    }
+
+    #refreshCaptchaAddMail {
+        border: none;
+        background: none;
+        color: #007bff;
+        cursor: pointer;
+        font-size: 24px;
+        padding: 0;
+        transition: color 0.3s ease;
+        margin-left: 5px;
+    }
+
+        #refreshCaptchaAddMail:hover {
+            color: #0056b3;
+        }
+</style>
+
+
+            </div>
+        </script><script>DevExpress.utils.readyCallbacks.add((function($){$("#popup-add-email-account-management").dxPopup({"height":"auto","maxWidth":"450px","title":"Nhập email quản lý tài khoản","showCloseButton":true,"dragEnabled":true,"deferRendering":false,"contentTemplate":$("#popup-add-email-account-management-contentTemplate")});}).bind(this, jQuery));</script>
+<div id="popup-change-pwd-home"></div><script type="text/html" id="popup-change-pwd-home-contentTemplate">
+            <div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group">
+            <p id="typeMessageChangePwdHome">Vui lòng đổi mật khẩu khác với mật khẩu hiện tại của tài khoản</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="password-container" id="passwordContainerHome">
+            <label>Mật khẩu hiện tại<span style="color: red"> (*)</span></label>
+            <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxTextBox",{"mode":"password","elementAttr":{"class":"input-pwd-custom"},"placeholder":"Nhập mật khẩu hiện tại","maxLength":40},arguments[0])%><%}("txtCurrentPasswordHome")%>
+            <span id="togglePasswordNewConfirmHome" class="toggle-password-icon-home-current fa fa-eye fa-lg" onclick="changePasswordModeHome('txtCurrentPasswordHome', 'toggleCurrentPasswordHome')"></span>
+        </div>
+
+        <div class="password-container" id="passwordContainerHome">
+            <label>Mật khẩu mới<span style="color: red"> (*)</span></label>
+            <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxTextBox",{"mode":"password","onKeyDown":onCheckSingleQuoute,"onFocusOut":onRemoveSpecialCharTxt_PW,"elementAttr":{"class":"input-pwd-custom"},"placeholder":"Nhập mật khẩu mới","maxLength":40},arguments[0])%><%}("txtNewPasswordHome")%>
+            <span id="togglePasswordNewHome" class="toggle-password-icon-home fa fa-eye fa-lg" onclick="changePasswordModeHome('txtNewPasswordHome', 'togglePasswordNewHome')"></span>
+        </div>
+
+        <div class="password-container" id="passwordContainerConfirmHome">
+            <label>Xác nhận mật khẩu<span style="color: red"> (*)</span></label>
+            <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxTextBox",{"mode":"password","onKeyDown":onCheckSingleQuoute,"onFocusOut":onRemoveSpecialCharTxt,"elementAttr":{"class":"input-pwd-custom"},"placeholder":"Xác nhận lại mật khẩu","maxLength":40},arguments[0])%><%}("txtNewPasswordConfirmHome")%>
+            <span id="togglePasswordNewConfirmHome" class="toggle-password-icon-home-confirm fa fa-eye fa-lg" onclick="changePasswordModeHome('txtNewPasswordConfirmHome', 'togglePasswordNewConfirmHome')"></span>
+        </div>
+        <div class="col-md-5">
+            <div class="form-group">
+                <span id="strengthPwdMessageHome"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <i style="color: red">*Mật khẩu từ 8 ký tự đến 40 ký tự bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt <br />(trừ ký tự "<" và ">") </i>
+        </div>
+    </div>
+    
+</div>
+
+<div class="row">
+    <div class="form-group">
+        <div class="col-md-7">
+            <label>Captcha<span style="color: red"> (*)</span></label>
+            <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxTextBox",{"placeholder":"Nhập mã captcha"},arguments[0])%><%}("txtCaptchaChangePassHome")%>
+        </div>
+        <div class="col-md-4">
+            <img id="captchaImageChangePassHome"
+                 style="padding-top: 13%; height: 85%; width: 100%"
+                 onclick="reloadCaptchaChangePassHome()" />
+        </div>
+        <div class="col-md-1">
+            <button type="button" id="refreshCaptchaChangePwHome" onclick="reloadCaptchaChangePassHome()" style="margin-top: 50%;">
+                <i class="fa fa-refresh"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="row form-group">
+    <div class="col-md-12" style="text-align:right">
+        <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxButton",{"width":"100px","text":"Xác nhận","type":"default","onClick":onUpdatePwdHome},arguments[0])%><%}("btnPopupChangePwd_ConfirmHome")%>
+
+        <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxButton",{"width":"100px","text":"Đóng","type":"normal","onClick":onClosePopupChangePwdHome},arguments[0])%><%}("btnPopupChangePwd_CloseHome")%>
+    </div>
+</div>
+
+<script>
+    function reloadCaptchaChangePassHome() {
+    var img = document.getElementById("captchaImageChangePassHome");
+    var url = '/Home/GenerateCaptcha?captchaType=ChangePassHome'
+    url = url + "&t=" + new Date().getTime();
+    img.src = url;
+}
+</<% %>script>
+
+<style>
+    .password-container {
+        position: relative;
+        padding-bottom: 5px;
+    }
+
+    .toggle-password-icon-home {
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        cursor: pointer;
+        color: #337ab7;
+    }
+
+    .toggle-password-icon-home-confirm {
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        cursor: pointer;
+        color: #337ab7;
+    }
+
+    .toggle-password-icon-home-current {
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        cursor: pointer;
+        color: #337ab7;
+    }
+
+    .weak {
+        color: #ffc107;
+        font-weight: 500;
+        font-size: 12px;
+    }
+
+    .strong {
+        color: #28a745;
+        font-weight: 500;
+        font-size: 12px;
+    }
+
+    .good {
+        color: #d39e00;
+        font-weight: 500;
+        font-size: 12px;
+    }
+
+    .input-pwd-custom .dx-texteditor-input {
+        width: 90%;
+    }
+    #refreshCaptchaChangePwHome {
+        border: none;
+        background: none;
+        color: #007bff;
+        cursor: pointer;
+        font-size: 24px;
+        padding: 0;
+        transition: color 0.3s ease;
+        margin-left: 5px;
+    }
+
+        #refreshCaptchaChangePwHome:hover {
+            color: #0056b3;
+        }
+</style>
+            </div>
+        </script><script>DevExpress.utils.readyCallbacks.add((function($){$("#popup-change-pwd-home").dxPopup({"height":"auto","maxWidth":"475px","title":"Nhập mật khẩu Eport mới","showCloseButton":true,"dragEnabled":true,"deferRendering":false,"contentTemplate":$("#popup-change-pwd-home-contentTemplate")});}).bind(this, jQuery));</script>
+<div id="popup-warning-change-pwd-home"></div><script type="text/html" id="popup-warning-change-pwd-home-contentTemplate">
+            <div>
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group">
+            <p>
+                Xin chào: <strong> </strong> <br>
+                Hiện nay tài khoản của quý khách đã lâu chưa đổi mật khẩu. <br />
+                Ngày đổi mật khẩu gần nhất là . <br />
+                Quý khách vui lòng thay đổi mật khẩu trước ngày <strong></strong> để tiếp tục sử dụng tài khoản Eport và bảo mật tài khoản.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12" style="text-align:right">
+        <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxButton",{"width":"100px","text":"Đóng","type":"normal","onClick":onClosePopupWarning},arguments[0])%><%}("btnPopupChangePWD_Close")%>
+    </div>
+</div>
+            </div>
+        </script><script>DevExpress.utils.readyCallbacks.add((function($){$("#popup-warning-change-pwd-home").dxPopup({"height":"auto","maxWidth":"430px","title":"Thông báo đổi mật khẩu tài khoản","showCloseButton":true,"dragEnabled":true,"deferRendering":false,"contentTemplate":$("#popup-warning-change-pwd-home-contentTemplate")});}).bind(this, jQuery));</script>
+<div id="popup-warning-change-pwd-home-change-site"></div><script type="text/html" id="popup-warning-change-pwd-home-change-site-contentTemplate">
+            <div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group">
+            <p>
+                Xin chào: <strong> </strong> <br>
+                Hiện nay tài khoản của quý khách đã lâu chưa đổi mật khẩu. <br />
+                Ngày đổi mật khẩu gần nhất là <span id="lastChangePwdStr"></span>. <br />
+                Quý khách vui lòng thay đổi mật khẩu trước ngày <strong><span id="pwdExpDatetr"></span></strong> để tiếp tục sử dụng tài khoản Eport và bảo mật tài khoản.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12" style="text-align:right">
+        <%!function(){%><div id="<%=arguments[0]%>"></div><%DevExpress.aspnet.createComponent("dxButton",{"width":"100px","text":"Đóng","type":"normal","onClick":onClosePopupWarningChangeSite},arguments[0])%><%}("btnPopupChangePwdChangeSite_Close")%>
+    </div>
+</div>
+            </div>
+        </script><script>DevExpress.utils.readyCallbacks.add((function($){$("#popup-warning-change-pwd-home-change-site").dxPopup({"height":"auto","maxWidth":"430px","title":"Thông báo đổi mật khẩu tài khoản","showCloseButton":true,"dragEnabled":true,"deferRendering":false,"contentTemplate":$("#popup-warning-change-pwd-home-change-site-contentTemplate")});}).bind(this, jQuery));</script>
+
+
+<script type="text/javascript" src="/Scripts/eport/keycloak.js?v=3.2.21.251"></script>
+<script type="text/javascript" src="/Scripts/share/custom.layout.js?v=3.2.21.251"></script>
+<script type="text/javascript" src="/Scripts/eport/modules/home/home.js?v=3.2.21.251"></script>
+
+<script>
+    var noEmailManagement = null;
+    var modelUserName = null;
+    var mustChangePwd = null;
+    var messageChangePwd = null;
+    var warningChangePwd = null;
+
+    var keycloak = new Keycloak({
+        url: 'https://iam-eport-mobile.snp.com.vn'+'/auth',
+        realm: 'eport-realm-production',
+        clientId: 'public_client'
+    });
+
+    keycloak?.init({
+        checkLoginIframe: false,
+        promiseType: 'native',
+        token: keycloak?.token,
+        refreshToken: keycloak?.refreshToken,
+        pkceMethod: 'S256'
+    }).then((authenticated) => {
+        
+
+        if (authenticated && 'False' === 'False') {
+            $('#changeSiteModel').modal('show');
+        }
+    });
+
+    function onChangePassword() {
+        keycloak?.login(
+            { redirectUri: "https://eport.saigonnewport.com.vn", action:"UPDATE_PASSWORD" }
+        )
+    }
+
+    function onRedirectKeycloak() {
+        keycloak?.login({ redirectUri: "https://eport.saigonnewport.com.vn" })
+    }
+</script>
+
+
+                </div>
+                <div class="landing-login-watermark" aria-hidden="true">
+                    <svg viewBox="0 0 460 90" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+                        <!-- Quay & waterline base -->
+                        <rect x="0" y="79" width="460" height="11" fill="#9fb3d1" opacity="0.45" />
+                        <line x1="0" y1="79" x2="460" y2="79" stroke="#8ea5c8" stroke-width="1" />
+
+                        <!-- Container ship on the left (facing right) -->
+                        <g fill="#8ea5c8">
+                            <!-- Hull with angled bow facing right -->
+                            <path d="M18 79L15 65H170L206 60L190 79H18Z" />
+                            <!-- Stern bridge superstructure -->
+                            <rect x="36" y="45" width="22" height="20" rx="1" />
+                            <rect x="40" y="38" width="14" height="7" rx="1" />
+                            <rect x="44" y="31" width="5" height="7" />
+                            <!-- Radar mast -->
+                            <line x1="46.5" y1="22" x2="46.5" y2="31" stroke="#8ea5c8" stroke-width="1.5" />
+                            <line x1="42" y1="26" x2="51" y2="26" stroke="#8ea5c8" stroke-width="1.2" />
+                            <!-- Container stacks midship -->
+                            <rect x="20" y="57" width="14" height="8" rx="0.5" opacity="0.75" />
+                            <rect x="61" y="55" width="22" height="10" rx="0.5" opacity="0.8" />
+                            <rect x="61" y="47" width="22" height="7" rx="0.5" opacity="0.6" />
+                            <rect x="85" y="55" width="24" height="10" rx="0.5" opacity="0.85" />
+                            <rect x="85" y="45" width="24" height="9" rx="0.5" opacity="0.65" />
+                            <rect x="111" y="55" width="24" height="10" rx="0.5" opacity="0.8" />
+                            <rect x="111" y="47" width="24" height="7" rx="0.5" opacity="0.55" />
+                            <rect x="137" y="57" width="22" height="8" rx="0.5" opacity="0.75" />
+                        </g>
+
+                        <!-- Ship-to-Shore Crane 1 (mid-right) -->
+                        <g stroke="#8ea5c8" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Portal legs -->
+                            <line x1="276" y1="79" x2="284" y2="34" stroke-width="2.2" />
+                            <line x1="308" y1="79" x2="300" y2="34" stroke-width="2.2" />
+                            <!-- Cross beams -->
+                            <line x1="279" y1="61" x2="305" y2="61" stroke-width="1.6" />
+                            <line x1="282" y1="45" x2="302" y2="45" stroke-width="1.6" />
+                            <!-- Apex mast -->
+                            <polyline points="284,34 292,14 300,34" stroke-width="1.8" />
+                            <!-- Horizontal boom -->
+                            <line x1="234" y1="35" x2="334" y2="35" stroke-width="2.2" />
+                            <!-- Stay cables -->
+                            <line x1="292" y1="14" x2="236" y2="35" stroke-width="1.2" />
+                            <line x1="292" y1="14" x2="332" y2="35" stroke-width="1.2" />
+                            <!-- Trolley & spreader -->
+                            <rect x="252" y="35" width="7" height="4" fill="#8ea5c8" stroke="none" />
+                            <line x1="255.5" y1="39" x2="255.5" y2="54" stroke-width="1" />
+                            <rect x="250" y="54" width="11" height="3" fill="#8ea5c8" stroke="none" />
+                        </g>
+
+                        <!-- Ship-to-Shore Crane 2 (far right, taller) -->
+                        <g stroke="#8ea5c8" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Portal legs -->
+                            <line x1="352" y1="79" x2="361" y2="26" stroke-width="2.4" />
+                            <line x1="390" y1="79" x2="381" y2="26" stroke-width="2.4" />
+                            <!-- Cross beams -->
+                            <line x1="355" y1="59" x2="387" y2="59" stroke-width="1.8" />
+                            <line x1="359" y1="40" x2="383" y2="40" stroke-width="1.6" />
+                            <!-- Apex mast -->
+                            <polyline points="361,26 371,4 381,26" stroke-width="2" />
+                            <!-- Horizontal boom -->
+                            <line x1="306" y1="27" x2="424" y2="27" stroke-width="2.4" />
+                            <!-- Stay cables -->
+                            <line x1="371" y1="4" x2="308" y2="27" stroke-width="1.2" />
+                            <line x1="371" y1="4" x2="422" y2="27" stroke-width="1.2" />
+                            <!-- Trolley & spreader -->
+                            <rect x="330" y="27" width="8" height="4" fill="#8ea5c8" stroke="none" />
+                            <line x1="334" y1="31" x2="334" y2="48" stroke-width="1" />
+                            <rect x="328" y="48" width="12" height="3.5" fill="#8ea5c8" stroke="none" />
+                        </g>
+
+                        <!-- Quay container blocks -->
+                        <g fill="#8ea5c8" opacity="0.65">
+                            <rect x="404" y="69" width="20" height="10" rx="0.5" />
+                            <rect x="426" y="69" width="22" height="10" rx="0.5" />
+                            <rect x="415" y="59" width="20" height="9" rx="0.5" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-over Menu Drawer hosting real _Menu.cshtml -->
+    <div id="landing-menu-backdrop" class="landing-menu-backdrop"></div>
+    <aside id="landing-menu-drawer" class="landing-menu-drawer" aria-hidden="true">
+        <div class="landing-menu-drawer-header">
+            <h5 class="landing-menu-drawer-title"><span data-i18n="34">Danh mục chức năng</span></h5>
+            <button type="button" class="landing-menu-drawer-close" data-close-menu aria-label="Đóng menu">
+                <i class="fa fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="landing-menu-drawer-body">
+            <div class="navbar-default sidebar" role="navigation">
+    <nav class="navbar navbar-default d-block d-md-block d-lg-none" role="navigation" style="margin-bottom: 0">
+        <div class="d-flex justify-content-between w-100" style="padding-left: 10px;padding-right: 10px;">
+            <a class="navbar-brand" href="#">Menu</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+    <div class="sidebar-nav collapse navbar-collapse" id="navbarCollapse">
+        <ul class="nav in" id="side-menu">
+                <li>
+                    <a class="title_menuItem" href="#">
+                        TIỆN &#205;CH
+                        <span class="fa fa-caret-down float-end fa-lg"></span>
+                    </a>
+                    <ul class="nav nav-second-level">
+                                <li>
+                                    <a href="/CheckIn">Check-In Giao/nhận</a>
+                                </li>
+                                <li>
+                                    <a href="/Eir">Tải EIR điện tử</a>
+                                </li>
+                    </ul>
+                </li>
+                <li>
+                    <a class="title_menuItem" href="#">
+                        TRA CỨU
+                        <span class="fa fa-caret-down float-end fa-lg"></span>
+                    </a>
+                    <ul class="nav nav-second-level">
+                                <li>
+                                    <a href="/HazadousMasterInfo">Th&#244;ng tin h&#224;ng h&#243;a nguy hiểm</a>
+                                </li>
+                                <li>
+                                    <a href="/FullContDeliveryInfo">T&#236;nh trạng container h&#224;ng xuất</a>
+                                </li>
+                                <li>
+                                    <a href="/ContainerInformation">Th&#244;ng tin container</a>
+                                </li>
+                                <li>
+                                    <a href="/Ships">Th&#244;ng tin t&#224;u/ chuyến</a>
+                                </li>
+                                <li>
+                                    <a href="/TransportationInfo">Th&#244;ng tin vận chuyển</a>
+                                </li>
+                                <li>
+                                    <a href="/ANCB">Vi phạm an ninh cảng biển</a>
+                                </li>
+                    </ul>
+                </li>
+                <li>
+                    <a class="title_menuItem" href="#">
+                        THANH TO&#193;N V&#192; HO&#193; ĐƠN
+                        <span class="fa fa-caret-down float-end fa-lg"></span>
+                    </a>
+                    <ul class="nav nav-second-level">
+                                <li>
+                                    <a href="/PaymentList/Index">Thanh to&#225;n dịch vụ</a>
+                                </li>
+                                <li>
+                                    <a href="/DownloadInvoice">Tải h&#243;a đơn điện tử</a>
+                                </li>
+                                <li>
+                                    <a href="/InvoiceConversion/InvoiceConversion">Chuyển đổi h&#243;a đơn</a>
+                                </li>
+                    </ul>
+                </li>
+                <li>
+                    <a class="title_menuItem" href="#">
+                        HƯỚNG DẪN SỬ DỤNG
+                        <span class="fa fa-caret-down float-end fa-lg"></span>
+                    </a>
+                    <ul class="nav nav-second-level">
+                                <li>
+                                    <a href="/Document/Template/HBCX_EirTemplate.xlsx">HBCX_EirTemplate</a>
+                                </li>
+                                <li>
+                                    <a href="/Document/Template/CAPR_EirTemplate.xlsx">CAPR_EirTemplate</a>
+                                </li>
+                                <li>
+                                    <a href="/Document/Template/GTHA_EirTemplate.xlsx">GTHA_EirTemplate</a>
+                                </li>
+                                <li>
+                                    <a href="/Document/Template/NHAR_EirTemplate.xlsx">NHAR_EirTemplate</a>
+                                </li>
+                                <li>
+                                    <a href="/Images/ePort_Huong_dan_dang_ky_giao_nhan_container_v12024.pdf">User guide</a>
+                                </li>
+                    </ul>
+                </li>
+        </ul>
+    </div>
+</div>
+
+        </div>
+    </aside>
+
+    <script src="/bundles/scripts/jquery?v=e-A61MQupXHqq8BeXkc9cblEtZ45HESDKnDJ7kSBVrI1"></script>
+
+    <script src="/bundles/scripts/custom-scripts?v=IHHWQ-mKhV79xBBaZCL6vwgOnYZMoBOHCFzbD_1av8U1"></script>
+
+    <script src="/Scripts/eport/modules/home/landing.js?v=3.2.21.251"></script>
+    
+</body>
+</html>
+<script id="f5_cspm">(function(){var f5_cspm={f5_p:'ENMBLLKMNNIKEKPCCAHPJPMFIBDGFJFGBKNFIJKOMIIIBDJCGHAJELEGGEIABOGKILCBMOOJAAGKMINGNMBAGBFIAACAOIHJAFLDGBPLOHLBANJEEIDCJCMMGNNFEHOG',setCharAt:function(str,index,chr){if(index>str.length-1)return str;return str.substr(0,index)+chr+str.substr(index+1);},get_byte:function(str,i){var s=(i/16)|0;i=(i&15);s=s*32;return((str.charCodeAt(i+16+s)-65)<<4)|(str.charCodeAt(i+s)-65);},set_byte:function(str,i,b){var s=(i/16)|0;i=(i&15);s=s*32;str=f5_cspm.setCharAt(str,(i+16+s),String.fromCharCode((b>>4)+65));str=f5_cspm.setCharAt(str,(i+s),String.fromCharCode((b&15)+65));return str;},set_latency:function(str,latency){latency=latency&0xffff;str=f5_cspm.set_byte(str,40,(latency>>8));str=f5_cspm.set_byte(str,41,(latency&0xff));str=f5_cspm.set_byte(str,35,2);return str;},wait_perf_data:function(){try{var wp=window.performance.timing;if(wp.loadEventEnd>0){var res=wp.loadEventEnd-wp.navigationStart;if(res<60001){var cookie_val=f5_cspm.set_latency(f5_cspm.f5_p,res);window.document.cookie='snpanalytics1878189646aaaaaaaaaaaaaaaa_cspm_='+encodeURIComponent(cookie_val)+';path=/;'+'';}
+return;}}
+catch(err){return;}
+setTimeout(f5_cspm.wait_perf_data,100);return;},go:function(){var chunk=window.document.cookie.split(/\s*;\s*/);for(var i=0;i<chunk.length;++i){var pair=chunk[i].split(/\s*=\s*/);if(pair[0]=='asnps'&&pair[1]=='1234')
+{var d=new Date();d.setTime(d.getTime()-1000);window.document.cookie='asnps=;expires='+d.toUTCString()+';path=/;'+';';setTimeout(f5_cspm.wait_perf_data,100);}}}}
+f5_cspm.go();}());</script>
