@@ -1,0 +1,986 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/GPSDashboard/" />
+
+    <script src="_content/Telerik.UI.for.Blazor/js/telerik-blazor.js" defer></script>
+
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="_content/Telerik.UI.for.Blazor/css/kendo-theme-default/all.css" />
+    <link rel="stylesheet" href="css/three-dots.min.css" />
+    <link href="css/site.css" rel="stylesheet" />
+    <link href="GPSDashboard.styles.css" rel="stylesheet" />
+    <!--Blazor:{"type":"server","prerenderId":"e48619d1825f4f7cac245acaf527c26b","key":{"locationHash":"77D12F14A8105320B1AAED6AE7E689DA0EC4483270A645E84079EAA0FFDF550D:0","formattedComponentKey":""},"sequence":0,"descriptor":"CfDJ8Pll1l6ZJ4hAqvRSbpEDWp49eEjeeZSSRW5aH/Ar5DGxmVlONAXXQZ2AryovbaqLZMMXcf9CTLcNl/OJGCJhzTeMWr7qs2AXDNHOYiXtj2w64t7aE12XBk3YgtzvlzN43sjd0uAlEfGYzbv//qVIt3ZIaBD1Ur9ZUiuPsIj3bS9jSnDHb9swC36AtBQcEfOdOO/a/uxPCXVRDRGUKdQ7BEhUbXA/KbMC8LOVsw8M9y1aTzedDT3LliY/S5qNv2/yzAggtR/j/nSDU4jFIjfNl5foiYkGsho3dj9T5wEGf6dsqPalj5pyJe5VnFMo5nh8XiufbFiyuGSlp5yav5nLtcGEx61IJD0JALFvKeV2XzXkfV0j/VUFU3Sz4mUBwkY0UI7HGsid2kwoZDCrZ6ujU1njyfT1zKuQqAX/JjgrC2jEY2DFzmBX/q\u002B/vpl6sveR0uzLIn9HAIgW\u002BhsYmFmRAdoKFZS966FwScy7cMVi1Q59jSJBGm1z/JhFHND6qJU\u002Bskml7qzMCLyuw149gh3BgTYaTTl8uA4apbwx6o2rGpEeKdAiSX718/Bc7MxF6JZOvVrezsVcFWtV/YBE51hZgBo="}--><title>GPS Dashboard</title><!--Blazor:{"prerenderId":"e48619d1825f4f7cac245acaf527c26b"}-->
+</head>
+<body>
+    
+<script>
+    // Automatic reload. Refer to https://github.com/dotnet/aspnetcore/issues/10325
+    // Wait until a 'reload' button appears
+    new MutationObserver((mutations, observer) => {
+        if (document.querySelector('#components-reconnect-modal h5 a')) {
+            // Now every 10 seconds, see if the server appears to be back, and if so, reload
+            async function attemptReload() {
+                await fetch(''); // Check the server really is back
+                location.reload();
+            }
+            observer.disconnect();
+            attemptReload();
+            setInterval(attemptReload, 10000);
+        }
+    }).observe(document.body, { childList: true, subtree: true });
+</script>
+
+<!--Blazor:{"type":"server","prerenderId":"dbe55ae4ac264e52bb78b962c27f7aa0","key":{"locationHash":"973C83F14175105D4AB94E56F8F5FC36DD8F8F6A2E82CCD82A1E7193383CA0C5:0","formattedComponentKey":""},"sequence":1,"descriptor":"CfDJ8Pll1l6ZJ4hAqvRSbpEDWp6TErLWtKbLjL\u002BsiipJb26mjihIwV2OP0Io20\u002BNEo0Qfn66bZIjCQyFmaRK7MvTqNbzwbvmeMaonoUzn0psCOoGbx/PlFQoW26Msx4uz6FmasyTlm3YomXVzoS5FAJW8txiVTCJB3h8BptPSsB8eYSUHd4cS7bzYKdSQZLQCgrg6qTLtpelXj4be\u002BheTwnXJVB3OtHwixZMCj17uXWKJPbDdryC2rjmP6uvUUJoQ3MB6Nhot/4yM7Nsgt2YkAoZ6Zq16CHL2k6PjltACwjifFH3mPAoeXZZ3P4jpyIcltbuWgCs0P9l89ttc/G4djAv8079WK6gFxq34A7EzMzTDHuTwTn0aXXcIW8a0arlG0bv83nNEn7ZP7pOEeHJCI1XhNJZhWjtylAfB4UA/Q0YwL35P58MO1C5\u002BA6NmYHHBkIKdxD7fSZwKYTuXkG7GZlJ3\u002B1qZSyt0WDr0wmCS7SieFUwzYYw9MTpTz3Qmo4hGe2r/w=="}-->
+    
+
+
+    
+        
+
+<div class="page" b-yow7y3sakv><main b-yow7y3sakv><div class="top-row px-4 navbar navbar-dark" b-yow7y3sakv><div class="container-fluid" b-yow7y3sakv><a class="navbar-brand" style="margin-left: 0" href="https://www.portvancouver.com/" target="_blank" b-yow7y3sakv><img src="images/VFPA-Logo-English.png" style="height: 34px;" b-yow7y3sakv /></a>
+                <div b-mt8c2kzztu><span class="cc-name" b-mt8c2kzztu>English</span> ﻿<input type="checkbox" style="vertical-align: middle" b-mt8c2kzztu /> <span class="nc-name" b-mt8c2kzztu>Français</span></div></div></div>
+
+        <article class="content px-4" b-yow7y3sakv>
+
+<div class="main" style="height: calc(100vh - 95px);">
+
+    <div class="k-tabstrip telerik-blazor k-tabstrip-top k-tabstrip-scrollable" data-id="f3ffb898-c76c-4ecd-93e3-faede959a798" dir="ltr" style="position: relative">
+
+        
+
+        <div class="k-tabstrip-items-wrapper k-hstack">
+
+            <ul class="k-tabstrip-items k-reset k-tabstrip-items-start" role="tablist">
+                    <li class="k-item k-active   k-first" aria-controls="4c790ded-0254-44b0-b553-dbcaf146d37c" aria-selected="true" role="tab" id="dbf62ef9-133c-4883-851c-d9acf37cf37f" tabindex="0">
+            <span class="k-link">
+                    <span class="k-link-text">
+                        Current
+                    </span>
+            </span>
+    </li>
+
+        <li class="k-item k-last" aria-controls="4c790ded-0254-44b0-b553-dbcaf146d37c" aria-selected="false" role="tab" id="5b445650-e124-4f80-b28c-9c355fa08296" tabindex="-1">
+            <span class="k-link">
+                    <span class="k-link-text">
+                        Hourly
+                    </span>
+            </span>
+    </li>
+
+            </ul>
+
+        </div>
+
+
+                <div class="k-tabstrip-content k-active" role="tabpanel" aria-labelledby="dbf62ef9-133c-4883-851c-d9acf37cf37f" aria-hidden="false" id="4c790ded-0254-44b0-b553-dbcaf146d37c" tabindex="0" style="display: block;">
+<div><h4>Estimated truck waiting and flow times at Port of Vancouver terminals</h4>
+
+
+
+    
+
+
+<div class="k-listview telerik-blazor" dir="ltr" data-id="38ddbcc7-ee14-4570-a0cd-aa703d917334" style="">
+
+        <div class="k-listview-header">
+            
+                Terminal status on <span class="card-date">Dec. 22 2026</span>.
+<span>Last updated on
+                    <span class="card-date">20:28</span></span><div style="margin-left: 24px; display: inline-block;" class="dot-flashing"></div>
+            
+        </div>
+
+    <div class="k-listview-content" role="list">
+            
+        <div class="k-loader-container telerik-blazor k-loader-container-md k-loader-top" dir="ltr" style="display: none;" data-id="462d404b-1f48-4db9-a9e1-19fc1c6f5dc4">
+            <div class="k-loader-container-overlay k-overlay-light"></div>
+
+        <div class="k-loader-container-inner ">
+
+                <div class="k-loader telerik-blazor k-loader-spinner-3 k-loader-lg k-loader-primary" dir="ltr">
+        <div class="k-loader-canvas">
+                <span class="k-loader-segment"></span>
+                <span class="k-loader-segment"></span>
+                <span class="k-loader-segment"></span>
+        </div>
+    </div>
+
+                </div>
+    </div>
+
+
+
+                
+        <div class="k-listview-item" role="listitem" tabindex="0" aria-setsize="4" aria-posinset="1">
+            <div class="k-card k-card-horizontal"><div class="k-vbox k-flex-grow"><div style="margin: auto; width: 130px;"><img class="orig-img" src="https://ehub.portvancouver.com/WebCams/Photos/CentermMainGates?rnd=22-08-29-33" alt="Centerm" /></div>
+
+
+<Style>
+    .orig-img {
+        width: 120px;
+        height: 90px;
+    }
+    .orig-img:hover {
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+
+    .zoom-img {
+        width: 360px;
+        height: 270px;
+        position: fixed;
+        z-index: 1001;
+        overflow: visible;
+        border: 1px solid white;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        animation-name: zoom-anim;
+        animation-duration: 2s;
+    }
+
+    .zoom-out {
+        width: 0px;
+        height: 0px;
+        position: fixed;
+        z-index: 1001;
+        overflow: visible;
+        border: 1px solid white;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        animation-name: zoom-out-anim;
+        animation-duration: 1s;
+    }
+
+    @keyframes zoom-anim {
+        from {width: 120px; height: 90px; margin-left: -120px;}
+        to {width: 360px; height: 270px; margin-left: 0px;}
+    }
+
+    @keyframes zoom-out-anim {
+        from {width: 360px; height: 270px; margin-left: 0px;}
+        to {width: 120px; height: 90px; margin-left: -120px;}
+    }
+</Style></div>
+  <div class="k-vbox k-flex-grow-4"><h4>Centerm</h4>
+    <h5>Today&#x27;s total average wait time: 37 min</h5>
+    <h5>Current total average wait time: 46 min</h5>
+    <div class="k-card-subtitle">Terminal pre-gate: &#x2264; 5 min</div>
+    <div class="k-card-subtitle">Terminal: 41 min</div></div>
+  <div class="k-vbox k-flex-grow-3"><div style="margin: auto;"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="60"><rect x="20" y="20" width="86" height="10" style="fill:green"></rect>
+        <rect x="106" y="20" width="43" height="10" style="fill:yellow"></rect>
+        <rect x="150" y="20" width="130" height="10" style="fill:red"></rect>
+        <rect x="20" y="0" width="66" height="10" style="fill:Green"><animate attributeName="width" from="0" to="66" dur="0.5s" fill="freeze"></animate></rect><line x1="20" x2="20" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="34" x2="34" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="48" x2="48" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="63" x2="63" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="77" x2="77" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="92" x2="92" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="106" x2="106" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="121" x2="121" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="135" x2="135" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="150" x2="150" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="164" x2="164" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="178" x2="178" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="193" x2="193" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="207" x2="207" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="222" x2="222" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="236" x2="236" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="251" x2="251" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="265" x2="265" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="280" x2="280" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><text x="15" y="52" fill="black">0</text><text x="53" y="52" fill="black">30</text><text x="96" y="52" fill="black">60</text><text x="140" y="52" fill="black">90</text><text x="183" y="52" fill="black">120</text><text x="226" y="52" fill="black">150</text><text x="270" y="52" fill="black">180</text></svg></div></div>
+  <div class="k-vbox k-flex-grow-2" style="margin-right: 4px;"><div class="k-card telerik-blazor k-card-vertical" dir="ltr" data-id="6288e525-c9c6-48b9-941f-c3b948367fe7">
+    <div class="k-card-header ">
+    <h5>Operating status:</h5>
+</div>
+      <div class="k-card-body ">
+    <p>Operating normally</p>
+</div>
+</div></div></div>
+
+
+<style>
+    h4 {
+        font-size: 1.1rem;
+        font-weight: 800;
+    }
+
+    h5 {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .k-card {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        column-gap: 6px;
+    }
+
+    .k-vbox {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    .k-card-subtitle {
+        padding-left: 8px;
+    }
+
+    .k-flex-grow {
+        flex-basis: 10px;
+        flex-grow: 1 !important;
+    }
+
+    .k-flex-grow-2 {
+        flex-basis: 20px;
+        flex-grow: 3 !important;
+    }
+
+    .k-flex-grow-3 {
+        flex-basis: 30px;
+        flex-grow: 3 !important;
+    }
+
+    .k-flex-grow-4 {
+        flex-basis:40px;
+        flex-grow: 4 !important;
+    }
+</style>
+        </div>
+
+
+                
+        <div class="k-listview-item" role="listitem" tabindex="-1" aria-setsize="4" aria-posinset="2">
+            <div class="k-card k-card-horizontal"><div class="k-vbox k-flex-grow"><div style="margin: auto; width: 130px;"><img class="orig-img" src="https://ehub.portvancouver.com/WebCams/Photos/DeltaportGate1?rnd=22-08-29-33" alt="Deltaport" /></div>
+
+
+<Style>
+    .orig-img {
+        width: 120px;
+        height: 90px;
+    }
+    .orig-img:hover {
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+
+    .zoom-img {
+        width: 360px;
+        height: 270px;
+        position: fixed;
+        z-index: 1001;
+        overflow: visible;
+        border: 1px solid white;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        animation-name: zoom-anim;
+        animation-duration: 2s;
+    }
+
+    .zoom-out {
+        width: 0px;
+        height: 0px;
+        position: fixed;
+        z-index: 1001;
+        overflow: visible;
+        border: 1px solid white;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        animation-name: zoom-out-anim;
+        animation-duration: 1s;
+    }
+
+    @keyframes zoom-anim {
+        from {width: 120px; height: 90px; margin-left: -120px;}
+        to {width: 360px; height: 270px; margin-left: 0px;}
+    }
+
+    @keyframes zoom-out-anim {
+        from {width: 360px; height: 270px; margin-left: 0px;}
+        to {width: 120px; height: 90px; margin-left: -120px;}
+    }
+</Style></div>
+  <div class="k-vbox k-flex-grow-4"><h4>Deltaport</h4>
+    <h5>Today&#x27;s total average wait time: 38 min</h5>
+    <h5>Current total average wait time: Trucks in transit</h5>
+    <div class="k-card-subtitle">Terminal pre-gate: Trucks in transit</div>
+    <div class="k-card-subtitle">Terminal: Trucks in transit</div></div>
+  <div class="k-vbox k-flex-grow-3"><div style="margin: auto;"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="60"><rect x="20" y="20" width="86" height="10" style="fill:green"></rect>
+        <rect x="106" y="20" width="43" height="10" style="fill:yellow"></rect>
+        <rect x="150" y="20" width="130" height="10" style="fill:red"></rect>
+        <rect x="20" y="0" width="0" height="10" style="fill:Green"><animate attributeName="width" from="0" to="0" dur="0.5s" fill="freeze"></animate></rect><line x1="20" x2="20" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="34" x2="34" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="48" x2="48" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="63" x2="63" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="77" x2="77" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="92" x2="92" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="106" x2="106" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="121" x2="121" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="135" x2="135" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="150" x2="150" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="164" x2="164" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="178" x2="178" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="193" x2="193" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="207" x2="207" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="222" x2="222" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="236" x2="236" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="251" x2="251" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="265" x2="265" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="280" x2="280" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><text x="15" y="52" fill="black">0</text><text x="53" y="52" fill="black">30</text><text x="96" y="52" fill="black">60</text><text x="140" y="52" fill="black">90</text><text x="183" y="52" fill="black">120</text><text x="226" y="52" fill="black">150</text><text x="270" y="52" fill="black">180</text></svg></div></div>
+  <div class="k-vbox k-flex-grow-2" style="margin-right: 4px;"><div class="k-card telerik-blazor k-card-vertical" dir="ltr" data-id="1b7673f2-8c47-4948-99db-9b78d8500d45">
+    <div class="k-card-header ">
+    <h5>Operating status:</h5>
+</div>
+      <div class="k-card-body ">
+    <p>Operating normally</p>
+</div>
+</div></div></div>
+
+
+<style>
+    h4 {
+        font-size: 1.1rem;
+        font-weight: 800;
+    }
+
+    h5 {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .k-card {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        column-gap: 6px;
+    }
+
+    .k-vbox {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    .k-card-subtitle {
+        padding-left: 8px;
+    }
+
+    .k-flex-grow {
+        flex-basis: 10px;
+        flex-grow: 1 !important;
+    }
+
+    .k-flex-grow-2 {
+        flex-basis: 20px;
+        flex-grow: 3 !important;
+    }
+
+    .k-flex-grow-3 {
+        flex-basis: 30px;
+        flex-grow: 3 !important;
+    }
+
+    .k-flex-grow-4 {
+        flex-basis:40px;
+        flex-grow: 4 !important;
+    }
+</style>
+        </div>
+
+
+                
+        <div class="k-listview-item" role="listitem" tabindex="-1" aria-setsize="4" aria-posinset="3">
+            <div class="k-card k-card-horizontal"><div class="k-vbox k-flex-grow"><div style="margin: auto; width: 130px;"><img class="orig-img" src="https://ehub.portvancouver.com/WebCams/Photos/FSTruckInGate?rnd=22-08-29-33" alt="Fraser Surrey" /></div>
+
+
+<Style>
+    .orig-img {
+        width: 120px;
+        height: 90px;
+    }
+    .orig-img:hover {
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+
+    .zoom-img {
+        width: 360px;
+        height: 270px;
+        position: fixed;
+        z-index: 1001;
+        overflow: visible;
+        border: 1px solid white;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        animation-name: zoom-anim;
+        animation-duration: 2s;
+    }
+
+    .zoom-out {
+        width: 0px;
+        height: 0px;
+        position: fixed;
+        z-index: 1001;
+        overflow: visible;
+        border: 1px solid white;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        animation-name: zoom-out-anim;
+        animation-duration: 1s;
+    }
+
+    @keyframes zoom-anim {
+        from {width: 120px; height: 90px; margin-left: -120px;}
+        to {width: 360px; height: 270px; margin-left: 0px;}
+    }
+
+    @keyframes zoom-out-anim {
+        from {width: 360px; height: 270px; margin-left: 0px;}
+        to {width: 120px; height: 90px; margin-left: -120px;}
+    }
+</Style></div>
+  <div class="k-vbox k-flex-grow-4"><h4>Fraser Surrey</h4>
+    <h5>Today&#x27;s total average wait time: 16 min</h5>
+    <h5>Current total average wait time: 13 min</h5>
+    <div class="k-card-subtitle">Terminal pre-gate: &#x2264; 5 min</div>
+    <div class="k-card-subtitle">Terminal: 10 min</div></div>
+  <div class="k-vbox k-flex-grow-3"><div style="margin: auto;"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="60"><rect x="20" y="20" width="86" height="10" style="fill:green"></rect>
+        <rect x="106" y="20" width="43" height="10" style="fill:yellow"></rect>
+        <rect x="150" y="20" width="130" height="10" style="fill:red"></rect>
+        <rect x="20" y="0" width="18" height="10" style="fill:Green"><animate attributeName="width" from="0" to="18" dur="0.5s" fill="freeze"></animate></rect><line x1="20" x2="20" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="34" x2="34" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="48" x2="48" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="63" x2="63" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="77" x2="77" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="92" x2="92" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="106" x2="106" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="121" x2="121" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="135" x2="135" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="150" x2="150" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="164" x2="164" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="178" x2="178" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="193" x2="193" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="207" x2="207" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="222" x2="222" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="236" x2="236" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="251" x2="251" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="265" x2="265" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="280" x2="280" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><text x="15" y="52" fill="black">0</text><text x="53" y="52" fill="black">30</text><text x="96" y="52" fill="black">60</text><text x="140" y="52" fill="black">90</text><text x="183" y="52" fill="black">120</text><text x="226" y="52" fill="black">150</text><text x="270" y="52" fill="black">180</text></svg></div></div>
+  <div class="k-vbox k-flex-grow-2" style="margin-right: 4px;"><div class="k-card telerik-blazor k-card-vertical" dir="ltr" data-id="9a09fdc0-f6c7-476d-a19f-b6e58a285dc1">
+    <div class="k-card-header ">
+    <h5>Operating status:</h5>
+</div>
+      <div class="k-card-body ">
+    <p>Operating normally</p>
+</div>
+</div></div></div>
+
+
+<style>
+    h4 {
+        font-size: 1.1rem;
+        font-weight: 800;
+    }
+
+    h5 {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .k-card {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        column-gap: 6px;
+    }
+
+    .k-vbox {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    .k-card-subtitle {
+        padding-left: 8px;
+    }
+
+    .k-flex-grow {
+        flex-basis: 10px;
+        flex-grow: 1 !important;
+    }
+
+    .k-flex-grow-2 {
+        flex-basis: 20px;
+        flex-grow: 3 !important;
+    }
+
+    .k-flex-grow-3 {
+        flex-basis: 30px;
+        flex-grow: 3 !important;
+    }
+
+    .k-flex-grow-4 {
+        flex-basis:40px;
+        flex-grow: 4 !important;
+    }
+</style>
+        </div>
+
+
+                
+        <div class="k-listview-item" role="listitem" tabindex="-1" aria-setsize="4" aria-posinset="4">
+            <div class="k-card k-card-horizontal"><div class="k-vbox k-flex-grow"><div style="margin: auto; width: 130px;"><img class="orig-img" src="https://ehub.portvancouver.com/WebCams/Photos/VantermGates?rnd=22-08-29-33" alt="Vanterm" /></div>
+
+
+<Style>
+    .orig-img {
+        width: 120px;
+        height: 90px;
+    }
+    .orig-img:hover {
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+
+    .zoom-img {
+        width: 360px;
+        height: 270px;
+        position: fixed;
+        z-index: 1001;
+        overflow: visible;
+        border: 1px solid white;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        animation-name: zoom-anim;
+        animation-duration: 2s;
+    }
+
+    .zoom-out {
+        width: 0px;
+        height: 0px;
+        position: fixed;
+        z-index: 1001;
+        overflow: visible;
+        border: 1px solid white;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        animation-name: zoom-out-anim;
+        animation-duration: 1s;
+    }
+
+    @keyframes zoom-anim {
+        from {width: 120px; height: 90px; margin-left: -120px;}
+        to {width: 360px; height: 270px; margin-left: 0px;}
+    }
+
+    @keyframes zoom-out-anim {
+        from {width: 360px; height: 270px; margin-left: 0px;}
+        to {width: 120px; height: 90px; margin-left: -120px;}
+    }
+</Style></div>
+  <div class="k-vbox k-flex-grow-4"><h4>Vanterm</h4>
+    <h5>Today&#x27;s total average wait time: 50 min</h5>
+    <h5>Current total average wait time: 36 min</h5>
+    <div class="k-card-subtitle">Terminal pre-gate: 8 min</div>
+    <div class="k-card-subtitle">Terminal: 28 min</div></div>
+  <div class="k-vbox k-flex-grow-3"><div style="margin: auto;"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="60"><rect x="20" y="20" width="86" height="10" style="fill:green"></rect>
+        <rect x="106" y="20" width="43" height="10" style="fill:yellow"></rect>
+        <rect x="150" y="20" width="130" height="10" style="fill:red"></rect>
+        <rect x="20" y="0" width="52" height="10" style="fill:Green"><animate attributeName="width" from="0" to="52" dur="0.5s" fill="freeze"></animate></rect><line x1="20" x2="20" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="34" x2="34" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="48" x2="48" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="63" x2="63" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="77" x2="77" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="92" x2="92" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="106" x2="106" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="121" x2="121" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="135" x2="135" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="150" x2="150" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="164" x2="164" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="178" x2="178" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="193" x2="193" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="207" x2="207" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="222" x2="222" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="236" x2="236" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><line x1="251" x2="251" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="265" x2="265" y1="30" y2="35" style="stroke:black;stroke-width:0.5"></line><line x1="280" x2="280" y1="30" y2="40" style="stroke:black;stroke-width:0.5"></line><text x="15" y="52" fill="black">0</text><text x="53" y="52" fill="black">30</text><text x="96" y="52" fill="black">60</text><text x="140" y="52" fill="black">90</text><text x="183" y="52" fill="black">120</text><text x="226" y="52" fill="black">150</text><text x="270" y="52" fill="black">180</text></svg></div></div>
+  <div class="k-vbox k-flex-grow-2" style="margin-right: 4px;"><div class="k-card telerik-blazor k-card-vertical" dir="ltr" data-id="7d6bcc17-220d-45a4-982a-a86ee8e5455e">
+    <div class="k-card-header ">
+    <h5>Operating status:</h5>
+</div>
+      <div class="k-card-body ">
+    <p>Operating normally</p>
+</div>
+</div></div></div>
+
+
+<style>
+    h4 {
+        font-size: 1.1rem;
+        font-weight: 800;
+    }
+
+    h5 {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .k-card {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        column-gap: 6px;
+    }
+
+    .k-vbox {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    .k-card-subtitle {
+        padding-left: 8px;
+    }
+
+    .k-flex-grow {
+        flex-basis: 10px;
+        flex-grow: 1 !important;
+    }
+
+    .k-flex-grow-2 {
+        flex-basis: 20px;
+        flex-grow: 3 !important;
+    }
+
+    .k-flex-grow-3 {
+        flex-basis: 30px;
+        flex-grow: 3 !important;
+    }
+
+    .k-flex-grow-4 {
+        flex-basis:40px;
+        flex-grow: 4 !important;
+    }
+</style>
+        </div>
+
+
+    </div>
+
+
+</div>
+
+<br>
+<p>This chart shows the estimated wait times for terminal pre-gates and within terminal yards.</p>
+<ul><li>Current average wait times are updated once per minute and reflect the average waiting time of transactions which have completed their trips in the last 30 minutes.</li>
+    <li>Total average wait times are updated once per minute and reflect the total average waiting times of transactions which have completed their trips today.</li></ul>
+<p><strong>Download the Port Van eHub App for real time updates &#x2013; available for <a href="https://itunes.apple.com/us/app/portvan-ehub/id1136366396?mt=8">iOS</a> & 
+    <a href="https://play.google.com/store/apps/details?id=com.portvancouver.eHub&hl=en">Android</a>.</strong></p>
+<br>
+
+<h4>Port&#x27;s rail crossings status:</h4>
+
+    
+    
+        
+        
+        
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-header k-justify-items-stretch k-align-items-stretch" style="row-gap: 2px;column-gap: 5px;grid-template-rows: 50px;grid-template-columns: 25% 25% 25% 25%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    <h4>Crossing</h4>
+</div>
+        <div style="grid-row: 1;grid-column: 2">
+    <h4 Column="2">Status</h4>
+</div>
+        <div style="grid-row: 1;grid-column: 3">
+    <h4>Crossing</h4>
+</div>
+        <div style="grid-row: 1;grid-column: 4">
+    <h4 Column="2">Status</h4>
+</div>
+</div>
+
+
+    
+    
+            
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-content k-justify-items-stretch k-align-items-stretch" style="row-gap: 6px;column-gap: 10px;grid-template-rows: 50px;grid-template-columns: 50% 50%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    
+    
+        
+    
+        
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-content k-justify-items-stretch k-align-items-stretch" style="row-gap: 6px;column-gap: 10px;grid-template-rows: 20px 20px;grid-template-columns: 50% 50%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    <strong>Columbia</strong>
+</div>
+        <div style="grid-row: 2;grid-column: 1">
+    <span style="padding-left: 4px;">Commissioner Street</span>
+</div>
+        <div style="grid-row: 1/ span 2;grid-column: 2">
+    <div style="display: inline-block; width: 16px; height: 16px; border-radius: 8px; margin: 1px; vertical-align: middle; &#xD;&#xA;                background-color: green;"></div>
+</div>
+</div>
+
+
+<style>
+    .grid-content {
+        padding-left: 2px;
+        padding-top: 4px;
+    }
+</style>
+</div><div style="grid-row: 2;grid-column: 1">
+    
+    
+        
+    
+        
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-content k-justify-items-stretch k-align-items-stretch" style="row-gap: 6px;column-gap: 10px;grid-template-rows: 20px 20px;grid-template-columns: 50% 50%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    <strong>Viterra</strong>
+</div>
+        <div style="grid-row: 2;grid-column: 1">
+    <span style="padding-left: 4px;">Stewart Street</span>
+</div>
+        <div style="grid-row: 1/ span 2;grid-column: 2">
+    <div style="display: inline-block; width: 16px; height: 16px; border-radius: 8px; margin: 1px; vertical-align: middle; &#xD;&#xA;                background-color: green;"></div>
+</div>
+</div>
+
+
+<style>
+    .grid-content {
+        padding-left: 2px;
+        padding-top: 4px;
+    }
+</style>
+</div><div style="grid-row: 3;grid-column: 1">
+    
+    
+        
+    
+        
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-content k-justify-items-stretch k-align-items-stretch" style="row-gap: 6px;column-gap: 10px;grid-template-rows: 20px 20px;grid-template-columns: 50% 50%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    <strong>Vanterm East</strong>
+</div>
+        <div style="grid-row: 2;grid-column: 1">
+    <span style="padding-left: 4px;">Stewart Street</span>
+</div>
+        <div style="grid-row: 1/ span 2;grid-column: 2">
+    <div style="display: inline-block; width: 16px; height: 16px; border-radius: 8px; margin: 1px; vertical-align: middle; &#xD;&#xA;                background-color: green;"></div>
+</div>
+</div>
+
+
+<style>
+    .grid-content {
+        padding-left: 2px;
+        padding-top: 4px;
+    }
+</style>
+</div><div style="grid-row: 4;grid-column: 1">
+    
+    
+        
+    
+        
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-content k-justify-items-stretch k-align-items-stretch" style="row-gap: 6px;column-gap: 10px;grid-template-rows: 20px 20px;grid-template-columns: 50% 50%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    <strong>Vanterm West</strong>
+</div>
+        <div style="grid-row: 2;grid-column: 1">
+    <span style="padding-left: 4px;">Stewart Street</span>
+</div>
+        <div style="grid-row: 1/ span 2;grid-column: 2">
+    <div style="display: inline-block; width: 16px; height: 16px; border-radius: 8px; margin: 1px; vertical-align: middle; &#xD;&#xA;                background-color: green;"></div>
+</div>
+</div>
+
+
+<style>
+    .grid-content {
+        padding-left: 2px;
+        padding-top: 4px;
+    }
+</style>
+</div><div style="grid-row: 5;grid-column: 1">
+    
+    
+        
+    
+        
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-content k-justify-items-stretch k-align-items-stretch" style="row-gap: 6px;column-gap: 10px;grid-template-rows: 20px 20px;grid-template-columns: 50% 50%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    <strong>AGT</strong>
+</div>
+        <div style="grid-row: 2;grid-column: 1">
+    <span style="padding-left: 4px;">Stewart Street</span>
+</div>
+        <div style="grid-row: 1/ span 2;grid-column: 2">
+    <div style="display: inline-block; width: 16px; height: 16px; border-radius: 8px; margin: 1px; vertical-align: middle; &#xD;&#xA;                background-color: green;"></div>
+</div>
+</div>
+
+
+<style>
+    .grid-content {
+        padding-left: 2px;
+        padding-top: 4px;
+    }
+</style>
+</div><div style="grid-row: 6;grid-column: 1">
+    
+    
+        
+    
+        
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-content k-justify-items-stretch k-align-items-stretch" style="row-gap: 6px;column-gap: 10px;grid-template-rows: 20px 20px;grid-template-columns: 50% 50%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    <strong>Rogers St</strong>
+</div>
+        <div style="grid-row: 2;grid-column: 1">
+    <span style="padding-left: 4px;">Rogers Street</span>
+</div>
+        <div style="grid-row: 1/ span 2;grid-column: 2">
+    <div style="display: inline-block; width: 16px; height: 16px; border-radius: 8px; margin: 1px; vertical-align: middle; &#xD;&#xA;                background-color: green;"></div>
+</div>
+</div>
+
+
+<style>
+    .grid-content {
+        padding-left: 2px;
+        padding-top: 4px;
+    }
+</style>
+</div><div style="grid-row: 1;grid-column: 2">
+    
+    
+        
+    
+        
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-content k-justify-items-stretch k-align-items-stretch" style="row-gap: 6px;column-gap: 10px;grid-template-rows: 20px 20px;grid-template-columns: 50% 50%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    <strong>Centerm</strong>
+</div>
+        <div style="grid-row: 2;grid-column: 1">
+    <span style="padding-left: 4px;">Waterfront Road</span>
+</div>
+        <div style="grid-row: 1/ span 2;grid-column: 2">
+    <div style="display: inline-block; width: 16px; height: 16px; border-radius: 8px; margin: 1px; vertical-align: middle; &#xD;&#xA;                background-color: green;"></div>
+</div>
+</div>
+
+
+<style>
+    .grid-content {
+        padding-left: 2px;
+        padding-top: 4px;
+    }
+</style>
+</div><div style="grid-row: 2;grid-column: 2">
+    
+    
+        
+    
+        
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-content k-justify-items-stretch k-align-items-stretch" style="row-gap: 6px;column-gap: 10px;grid-template-rows: 20px 20px;grid-template-columns: 50% 50%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    <strong>Fraser Surrey #1</strong>
+</div>
+        <div style="grid-row: 2;grid-column: 1">
+    <span style="padding-left: 4px;">Robson @ Elevator Rd</span>
+</div>
+        <div style="grid-row: 1/ span 2;grid-column: 2">
+    <div style="display: inline-block; width: 16px; height: 16px; border-radius: 8px; margin: 1px; vertical-align: middle; &#xD;&#xA;                background-color: green;"></div>
+</div>
+</div>
+
+
+<style>
+    .grid-content {
+        padding-left: 2px;
+        padding-top: 4px;
+    }
+</style>
+</div><div style="grid-row: 3;grid-column: 2">
+    
+    
+        
+    
+        
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-content k-justify-items-stretch k-align-items-stretch" style="row-gap: 6px;column-gap: 10px;grid-template-rows: 20px 20px;grid-template-columns: 50% 50%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    <strong>Fraser Surrey #2</strong>
+</div>
+        <div style="grid-row: 2;grid-column: 1">
+    <span style="padding-left: 4px;">Robson @ Plywood Rd</span>
+</div>
+        <div style="grid-row: 1/ span 2;grid-column: 2">
+    <div style="display: inline-block; width: 16px; height: 16px; border-radius: 8px; margin: 1px; vertical-align: middle; &#xD;&#xA;                background-color: green;"></div>
+</div>
+</div>
+
+
+<style>
+    .grid-content {
+        padding-left: 2px;
+        padding-top: 4px;
+    }
+</style>
+</div><div style="grid-row: 4;grid-column: 2">
+    
+    
+        
+    
+        
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-content k-justify-items-stretch k-align-items-stretch" style="row-gap: 6px;column-gap: 10px;grid-template-rows: 20px 20px;grid-template-columns: 50% 50%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    <strong>Fraser Surrey #3</strong>
+</div>
+        <div style="grid-row: 2;grid-column: 1">
+    <span style="padding-left: 4px;">Timberland (5) Track Crossing</span>
+</div>
+        <div style="grid-row: 1/ span 2;grid-column: 2">
+    <div style="display: inline-block; width: 16px; height: 16px; border-radius: 8px; margin: 1px; vertical-align: middle; &#xD;&#xA;                background-color: green;"></div>
+</div>
+</div>
+
+
+<style>
+    .grid-content {
+        padding-left: 2px;
+        padding-top: 4px;
+    }
+</style>
+</div><div style="grid-row: 5;grid-column: 2">
+    
+    
+        
+    
+        
+
+
+<div class="k-grid-layout telerik-blazor grid-layout grid-content k-justify-items-stretch k-align-items-stretch" style="row-gap: 6px;column-gap: 10px;grid-template-rows: 20px 20px;grid-template-columns: 50% 50%" dir="ltr">
+    <div style="grid-row: 1;grid-column: 1">
+    <strong>Fraser Surrey #4</strong>
+</div>
+        <div style="grid-row: 2;grid-column: 1">
+    <span style="padding-left: 4px;">Timberland Road North</span>
+</div>
+        <div style="grid-row: 1/ span 2;grid-column: 2">
+    <div style="display: inline-block; width: 16px; height: 16px; border-radius: 8px; margin: 1px; vertical-align: middle; &#xD;&#xA;                background-color: green;"></div>
+</div>
+</div>
+
+
+<style>
+    .grid-content {
+        padding-left: 2px;
+        padding-top: 4px;
+    }
+</style>
+</div>
+</div>
+
+
+<style>
+    .k-card-horizontal {
+        margin-top: 4px;
+    }
+    .grid-header div {
+        background-color: #888;
+        color: #FFF;
+        padding-left: 2px;
+        padding-top: 12px;
+    }
+</style></div></div>
+        </div>
+</div>
+
+<style>
+  .k-tabstrip {
+  height: 98%;
+  }
+
+  .k-tabstrip-content, .k-tabstrip > .k-content {
+  overflow-x:hidden;
+  }
+</style></article></main></div>
+
+<style b-yow7y3sakv>
+    .page {
+        max-width: 1560px;
+        margin: 0 auto;
+    }
+</style>
+
+            
+
+            
+    
+
+
+
+
+
+
+
+        <!--Blazor:{"prerenderId":"dbe55ae4ac264e52bb78b962c27f7aa0"}-->
+
+
+    <div id="blazor-error-ui">
+        
+            An error has occurred. This application may no longer respond until reloaded.
+        
+        
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+
+    <script src="_framework/blazor.server.js"></script>
+</body>
+</html>
