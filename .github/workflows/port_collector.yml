@@ -3,7 +3,6 @@
 # 用 GitHub runner 的 Azure IP（一半再加 Cloudflare WARP）抓美國 GCP VM 連不上的港口網站：
 #   collect      requests 多策略（port_gha_worker.py）
 #   browser      Patchright 瀏覽器（port_gha_browser.py）
-#   flaresolverr Felixstowe 的 Cloudflare Managed Challenge（FlareSolverr，失敗改 nodriver）
 # 結果推到本 repo 的 port-data 分支 runs/<UTC 時間>/<job>/，由 port-collector VM 定時拉回。
 #
 # 排程：GitHub 常延後或跳過排程，所以每小時檢查一次，
@@ -175,7 +174,7 @@ jobs:
           done
 
   # ---- Patchright headless browser：對付需要 JS 執行的 WAF ----
-  # Felixstowe (Cloudflare JS Challenge) 和 Long Beach (Akamai Bot Manager)
+  # Long Beach (Akamai Bot Manager)
   # 用 requests 完全過不了，必須用真實瀏覽器跑 JS
   browser:
     needs: plan
@@ -253,94 +252,6 @@ jobs:
           git add -A
           git diff --cached --quiet && { echo "沒有新檔案"; exit 0; }
           git commit -m "port-browser runner $RUNNER_ID @ $TS"
-          for i in 1 2 3 4 5; do
-            git pull --rebase origin port-data 2>/dev/null || true
-            git push origin port-data && break || sleep $(( RANDOM % 10 + 5 ))
-          done
-
-  # ---- FlareSolverr：用 Docker 容器繞過 Cloudflare Managed Challenge ----
-  # 專門處理 Felixstowe（Patchright 過不了的 Managed Challenge + Turnstile）
-  # FlareSolverr 內部用 undetected-chromedriver，已驗證可以 16 秒內通過
-  flaresolverr:
-    needs: plan
-    if: needs.plan.outputs.skip != 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    services:
-      solver:
-        image: ghcr.io/flaresolverr/flaresolverr:latest
-        ports:
-          - 8191:8191
-        env:
-          LOG_LEVEL: info
-          HEADLESS: "true"
-          TZ: Europe/London
-
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            gha_port/felixstowe_flaresolverr.py
-            gha_port/felixstowe_nodriver.py
-          sparse-checkout-cone-mode: false
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Wait for FlareSolverr
-        run: |
-          for i in $(seq 1 30); do
-            curl -sf http://localhost:8191/ > /dev/null && { echo "FlareSolverr ready"; break; } || sleep 2
-          done
-
-      - name: Collect Felixstowe via FlareSolverr
-        env:
-          OUT_DIR: out/flaresolverr
-          FLARESOLVERR_URL: http://localhost:8191/v1
-          PYTHONUNBUFFERED: '1'
-          PYTHONUTF8: '1'
-        run: |
-          python gha_port/felixstowe_flaresolverr.py \
-            || echo "::warning::FlareSolverr worker 非正常結束（rc=$?）"
-
-      # 備案：FlareSolverr 沒拿到首頁才改用 nodriver
-      - name: Fallback to nodriver
-        env:
-          OUT_DIR: out/flaresolverr/nodriver
-          PYTHONUNBUFFERED: '1'
-          PYTHONUTF8: '1'
-        run: |
-          if [ -f out/flaresolverr/felixstowe_homepage.html ]; then
-            echo "FlareSolverr 已成功，不需備案"; exit 0
-          fi
-          echo "::warning::FlareSolverr 失敗，改用 nodriver"
-          mkdir -p "$OUT_DIR"
-          sudo apt-get update -q && sudo apt-get install -y -q xvfb
-          pip install --disable-pip-version-check -q nodriver opencv-python-headless
-          xvfb-run --auto-servernum python gha_port/felixstowe_nodriver.py             || echo "::warning::nodriver 也失敗（rc=$?）"
-
-      - name: Push results to port-data branch
-        if: always()
-        env:
-          TS: ${{ needs.plan.outputs.ts }}
-        run: |
-          OUT="out/flaresolverr"
-          if [ ! -d "$OUT" ] || [ -z "$(ls -A "$OUT" 2>/dev/null)" ]; then
-            echo "沒有結果，跳過推送"
-            exit 0
-          fi
-          git config --global user.name "port-collector[bot]"
-          git config --global user.email "port-collector@users.noreply.github.com"
-          git clone --depth 1 --branch port-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" _push 2>/dev/null \
-            || { git init _push && cd _push && git checkout -b port-data && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; cd ..; }
-          DEST="_push/runs/${TS}/felixstowe_flaresolverr"
-          mkdir -p "$DEST"
-          cp -a "$OUT"/. "$DEST"/
-          cd _push
-          git add -A
-          git diff --cached --quiet && { echo "沒有新檔案"; exit 0; }
-          git commit -m "port-flaresolverr felixstowe @ $TS"
           for i in 1 2 3 4 5; do
             git pull --rebase origin port-data 2>/dev/null || true
             git push origin port-data && break || sleep $(( RANDOM % 10 + 5 ))

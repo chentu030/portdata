@@ -43,15 +43,6 @@ PORTS = {
         ],
         "parse": "html_table",
     },
-    "felixstowe": {
-        "name": "費利克斯托 Hutchison",
-        "protection": "Cloudflare",
-        "urls": [
-            {"url": "https://www.portoffelixstowe.co.uk/", "label": "homepage"},
-            {"url": "https://www.portoffelixstowe.co.uk/shipping/vessel-schedule/", "label": "vessel_schedule"},
-        ],
-        "parse": "html_table",
-    },
     "lehavre": {
         "name": "勒阿弗爾 HAROPA",
         "protection": "Imperva",

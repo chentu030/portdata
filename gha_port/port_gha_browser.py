@@ -21,14 +21,6 @@ from pathlib import Path
 from patchright.sync_api import sync_playwright
 
 PORTS = {
-    "felixstowe": {
-        "name": "費利克斯托 Hutchison",
-        "protection": "Cloudflare Managed Challenge + Turnstile",
-        "urls": [
-            {"url": "https://www.portoffelixstowe.co.uk/", "label": "homepage"},
-            {"url": "https://www.portoffelixstowe.co.uk/shipping/vessel-schedule/", "label": "vessel_schedule"},
-        ],
-    },
     "longbeach": {
         "name": "長灘 POLB",
         "protection": "Akamai Bot Manager",
@@ -323,8 +315,8 @@ def main():
                 break
             print(f"\n=== {port_id} ({PORTS[port_id]['name']}) ===")
 
-            locale = "en-GB" if port_id == "felixstowe" else "en-US"
-            tz = "Europe/London" if port_id == "felixstowe" else "America/Los_Angeles"
+            locale = "en-US"
+            tz = "America/Los_Angeles"
 
             context = browser.new_context(
                 viewport={"width": 1280, "height": 900},
