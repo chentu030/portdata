@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/GPSDashboard/" />
+
+    <script src="_content/Telerik.UI.for.Blazor/js/telerik-blazor.js" defer></script>
+
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="_content/Telerik.UI.for.Blazor/css/kendo-theme-default/all.css" />
+    <link rel="stylesheet" href="css/three-dots.min.css" />
+    <link href="css/site.css" rel="stylesheet" />
+    <link href="GPSDashboard.styles.css" rel="stylesheet" />
+    <!--Blazor:{"type":"server","prerenderId":"b8023c5c72b74a5e8ec3067845ee08c3","key":{"locationHash":"77D12F14A8105320B1AAED6AE7E689DA0EC4483270A645E84079EAA0FFDF550D:0","formattedComponentKey":""},"sequence":0,"descriptor":"CfDJ8DElAzVqBLlHjbjJ7RvLDMpjUHeBsa2f9bIRGZqo8r6UobzTvTskmaf7dcxboCJLsUi4YdixMOwqtq\u002Bcc9qK9G60\u002BcMJ\u002BeDVARNiq/ERDNpVE8uR2fZzFsNdQAV1g9CQEx7c0OLP7YRAliibOA9hUDKCW3mRkqrWSVKjRgsFW\u002B4uX0dnDaX/f4YPXDxTvepIEFq7vytlDKFAXyQ/Y7teMDlUHdEj8ciXpVPkcnSYSjMExg6NG7pJe\u002BIfeQuFhxqsXU\u002BvKqzxmMQDy\u002B5uGLF5JH83FL0xaLY3DOAUS9GRVkVlEfUGcouGu09LiPyE\u002BGQI5AEw7R22aB3kdoL5amVlZaHdR49\u002B\u002BIGwrxDE0KcMuqbgClpsbIhacU3zXVIbcBUmPEWeDGPs5/87T7j8D7ers57tlWU3SmQFYAgNNclSLWOaXub00rSxBS0OQyPoaeAUKZJD8Vo2Br/NhMRMCzwJYEj03KVOJbW5V5ylMSleHgXbRMKfD1YZFjNZ37w\u002BRxj9OJmIdWFro4YDjnZt\u002BnnDV66tTa9Oz/2QkyjtQ8lFX2mpcNC1jSESClf/7\u002BNnryaXHDqwd7\u002BV1nUm5q4EtAYl9WQ="}--><title>GPS Dashboard</title><!--Blazor:{"prerenderId":"b8023c5c72b74a5e8ec3067845ee08c3"}-->
+</head>
+<body>
+    
+<script>
+    // Automatic reload. Refer to https://github.com/dotnet/aspnetcore/issues/10325
+    // Wait until a 'reload' button appears
+    new MutationObserver((mutations, observer) => {
+        if (document.querySelector('#components-reconnect-modal h5 a')) {
+            // Now every 10 seconds, see if the server appears to be back, and if so, reload
+            async function attemptReload() {
+                await fetch(''); // Check the server really is back
+                location.reload();
+            }
+            observer.disconnect();
+            attemptReload();
+            setInterval(attemptReload, 10000);
+        }
+    }).observe(document.body, { childList: true, subtree: true });
+</script>
+
+<!--Blazor:{"type":"server","prerenderId":"89fd28b4682f4464b7c7847fb29d289d","key":{"locationHash":"973C83F14175105D4AB94E56F8F5FC36DD8F8F6A2E82CCD82A1E7193383CA0C5:0","formattedComponentKey":""},"sequence":1,"descriptor":"CfDJ8DElAzVqBLlHjbjJ7RvLDMocUHkni8uwApESwd6dj4pLpJnj9CHg2Pa4oL0kXgI\u002B6SE4ZfrJo\u002B8ulJVpUElznFCk9XlFRbQVxu6CeMukIyfvQnFM\u002BjPgBvB5Msdm14NvaV9DJOb/Y25ST\u002BzCzHAiM24hpXwnpeD1SGYJvhmlIxuxpsOaAEqdQUWc0OYJhlR/75g4X9ifj8I5H94a6dXM2DpWgNv1zIEbfir//SKmsk440WlXg5dakLqGbVyzbU4tB21zWNCRQyl1cAfCP56nF\u002B6o0bMwfPtRt2e33JI/of2uOZ9HiCjzXbhU8X2Suy9U5varntIFReqT/0qXK/QPWpomEWVqOTAYuTJR2j\u002Bh6V0OhKAC4H1kezZ4YEQvuS1a8k3Hh/hM6w87062yHZ8YgRXh5W5vL\u002BIoTCFHmN9rJ7SgDZiTsqtZcZq46cSvYceHJpbkrIooEwB5w8cRWylpJT3O3z9jJROQx5WDxhTS9n4yVgV6hv4KUC9K9hZKMpNZoA=="}-->
+    
+
+
+    
+        
+
+<div class="page" b-yow7y3sakv><main b-yow7y3sakv><div class="top-row px-4 navbar navbar-dark" b-yow7y3sakv><div class="container-fluid" b-yow7y3sakv><a class="navbar-brand" style="margin-left: 0" href="https://www.portvancouver.com/" target="_blank" b-yow7y3sakv><img src="images/VFPA-Logo-English.png" style="height: 34px;" b-yow7y3sakv /></a>
+                <div b-mt8c2kzztu><span class="cc-name" b-mt8c2kzztu>English</span> ﻿<input type="checkbox" style="vertical-align: middle" b-mt8c2kzztu /> <span class="nc-name" b-mt8c2kzztu>Français</span></div></div></div>
+
+        <article class="content px-4" b-yow7y3sakv>
+
+<div class="main" style="height: calc(100vh - 95px);">
+
+    <div class="k-tabstrip telerik-blazor k-tabstrip-top k-tabstrip-scrollable" data-id="3d2ffefc-eaac-420c-aa22-a1e236d8d293" dir="ltr" style="position: relative">
+
+        
+
+        <div class="k-tabstrip-items-wrapper k-hstack">
+
+            <ul class="k-tabstrip-items k-reset k-tabstrip-items-start" role="tablist">
+                    <li class="k-item k-first" aria-controls="5bda5439-40d5-41d2-bbe2-b560bd342482" aria-selected="false" role="tab" id="025730c3-a129-42e9-b8e2-b5a9b09d3b9b" tabindex="-1">
+            <span class="k-link">
+                    <span class="k-link-text">
+                        Current
+                    </span>
+            </span>
+    </li>
+
+        <li class="k-item k-active    k-last" aria-controls="5bda5439-40d5-41d2-bbe2-b560bd342482" aria-selected="true" role="tab" id="0f8bf033-5d94-470c-8ad9-a9c1f891dacf" tabindex="0">
+            <span class="k-link">
+                    <span class="k-link-text">
+                        Hourly
+                    </span>
+            </span>
+    </li>
+
+            </ul>
+
+        </div>
+
+
+                <div class="k-tabstrip-content k-active" role="tabpanel" aria-labelledby="0f8bf033-5d94-470c-8ad9-a9c1f891dacf" aria-hidden="false" id="5bda5439-40d5-41d2-bbe2-b560bd342482" tabindex="0" style="display: block;">
+<div><div><div><label for="terminal" class="k-label k-form-label">Terminal: </label>
+    <div style="display:inline-block; width: 240px; padding-left: 12px;">
+    
+
+
+
+<span class="telerik-blazor k-dropdownlist k-picker k-picker-solid k-picker-md k-rounded-md" dir="ltr" data-id="71038ab7-0d3a-4e16-8f70-b19588244e0b" data-val-id="terminal" tabindex="0" id="terminal" role="combobox" aria-expanded="false" aria-busy="false" aria-readonly="false" aria-describedby="terminal_selectId" aria-controls="e7919499-da18-4a3a-afb6-9dea75866ff8" aria-haspopup="listbox">
+
+        <span class="k-input-inner" id="terminal_selectId">
+                <span class="k-input-value-text">
+Centerm                </span>
+        </span>
+
+    <button class="telerik-blazor k-button k-input-button k-button-solid k-button-md k-button-solid-base k-icon-button" data-id="af63806b-0bfa-4ab9-8c58-1f3172669922" dir="ltr" tabindex="-1" aria-label="Open" aria-disabled="false" type="button">
+
+        
+            <span class="telerik-blazor k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-down" aria-hidden="true">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M256 352 128 160h256z" />
+        </svg>
+
+</span>
+    
+
+
+</button>
+</span>
+
+    
+        
+    
+</div>
+    <label style="padding-left: 24px;">Date: </label>
+    <span>2026-12-24</span></div>
+  <div style="padding-top: 12px; padding-left: 8px; padding-bottom: 8px;">Today&#x2019;s average turn time 42min, total 170 trucks.
+    </div><div class="kd-border kd-rounded">
+    
+    
+    
+    
+
+
+
+          
+    
+    
+
+
+
+          
+    
+    
+
+
+
+
+        
+    
+    
+    
+
+
+          
+    
+    
+
+
+
+
+        
+    
+    
+    
+
+
+
+
+
+
+
+
+
+        <div data-id="0774a088-9097-4513-9b2b-2d5f45efe2eb" style="height: 400px;" class="telerik-blazor k-chart" dir="ltr">
+            <div class="k-chart-overlay" style="display: none;">
+    <div class="k-no-data">
+
+No data                    </div>
+</div>
+       </div>
+    </div>
+    <div><div class="claim">Data from GPS equipped trucks</div>
+      <div class="claim">Average turn time by hour for pre-gate lanes and terminal yards</div></div></div>
+
+
+<style>
+  .claim {
+    display: flex;
+    justify-content: center;
+  }
+</style></div></div>
+        </div>
+</div>
+
+<style>
+  .k-tabstrip {
+  height: 98%;
+  }
+
+  .k-tabstrip-content, .k-tabstrip > .k-content {
+  overflow-x:hidden;
+  }
+</style></article></main></div>
+
+<style b-yow7y3sakv>
+    .page {
+        max-width: 1560px;
+        margin: 0 auto;
+    }
+</style>
+
+            
+
+            
+            
+
+    <div class="k-animation-container telerik-blazor " data-id="010f2e85-c8b7-4a05-8072-3921f20c778e" role="region" aria-label="Options list" id="b3e7921e-5cbf-48e5-9593-b71e261567a0" dir="ltr" style="height: auto">
+        <div data-id="a6384ad4-a639-45dd-b31f-cd2a37cc0447" style="transition-duration: 300ms;display: none" class="k-child-animation-container">
+</div>
+    </div>
+            
+            
+
+    <div class="k-animation-container telerik-blazor k-chart-tooltip-wrapper" data-id="8204c6d7-2dbf-4a6e-9a69-6ef011b9757d" id="3745ae3b-4a0c-49db-a8ae-0e3039a306bf" dir="ltr" style="transition: left ease-in 80ms, top ease-in 80ms;">
+        <div data-id="f1efc466-2a57-4fc5-adac-bb124880c943" style="display: none" class="k-child-animation-container">
+</div>
+    </div>
+            
+    
+
+
+
+
+
+
+
+        <!--Blazor:{"prerenderId":"89fd28b4682f4464b7c7847fb29d289d"}-->
+
+
+    <div id="blazor-error-ui">
+        
+            An error has occurred. This application may no longer respond until reloaded.
+        
+        
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+
+    <script src="_framework/blazor.server.js"></script>
+</body>
+</html>
