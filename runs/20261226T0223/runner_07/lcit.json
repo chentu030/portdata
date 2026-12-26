@@ -1,0 +1,45 @@
+{
+  "port": "lcit",
+  "name": "林查班 LCIT (DP World)",
+  "protection": "Cloudflare",
+  "timestamp": "2026-12-26T02:26:22.074138+00:00",
+  "urls": [
+    {
+      "url": "https://www.lcit.com/",
+      "label": "homepage",
+      "attempts": [
+        {
+          "strategy": "direct_chrome",
+          "desc": "直連 Chrome UA＋完整標頭",
+          "url": "https://www.lcit.com/",
+          "status": 522,
+          "size": 9393,
+          "is_challenge": false,
+          "has_content": true,
+          "error": null,
+          "content_hash": "c7bd31f05c5441d7",
+          "snippet": "<!DOCTYPE html> <html lang=\"th\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <title>LCIT System Maintenance</title> <style> :root{ --bg-1:#0b1220; --bg-2:#111c34; --accent:#3ba3ff; --accent-2:#7ee7d8; --text-hi:#f4f7fb; --text-lo:#a9b6cc; --card-bg:rgba(255,255,255,0.055); --card-border:rgba(255,255,255,0.12); } *{box-sizing:border-box;} html,body{ margin:0; padding:0; height:100%; }"
+        },
+        {
+          "strategy": "session_cookie",
+          "desc": "Session 模式：先拿首頁 cookie 再訪問目標頁",
+          "url": "https://www.lcit.com/",
+          "status": 200,
+          "size": 51879,
+          "is_challenge": false,
+          "has_content": false,
+          "error": null,
+          "content_hash": "5776561b0a38ee18",
+          "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <!-- ============================================== Basic Page Needs =============================================== --> <meta charset=\"utf-8\"> <meta http-equiv=\"x-ua-compatible\" content=\"ie=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <!--[if IE]><meta http-equiv=\"x-ua-compatible\" content=\"IE=9\" /><![endif]--> <title>Laem Chabang Internat"
+        }
+      ],
+      "success": true,
+      "winning_strategy": "session_cookie",
+      "response_size": 51879,
+      "saved_file": "lcit_homepage.html"
+    }
+  ],
+  "success": true,
+  "winning_strategy": "session_cookie",
+  "data_saved": true
+}
