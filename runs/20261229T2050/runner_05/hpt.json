@@ -1,0 +1,91 @@
+{
+  "port": "hpt",
+  "name": "林查班 HPT (Hutchison)",
+  "protection": "Cloudflare",
+  "timestamp": "2026-12-29T20:53:19.151750+00:00",
+  "urls": [
+    {
+      "url": "https://hutchisonports.co.th/",
+      "label": "homepage",
+      "attempts": [
+        {
+          "strategy": "direct_chrome",
+          "desc": "直連 Chrome UA＋完整標頭",
+          "url": "https://hutchisonports.co.th/",
+          "status": 200,
+          "size": 27695,
+          "is_challenge": false,
+          "has_content": true,
+          "error": null,
+          "content_hash": "681c0b045b3d6786",
+          "snippet": "#��\u0010Ei��puD��\u0001�HY8 8��aZ��z��W��?�Ω �M�*Y�\u0004 ��e��˖���֖������$(�L\u0012\u0018\u0000��~�g��e�^���e\u0013���O�����\u0005; W*\u001bՐW�Tq���d&�\\`5\u0002o��B�6!����U��7k���A�7���r���� s��=<\u0004� @�\u0001@2\u0000)\u0005 ���t�y\u000f\u000f �\u0006)v7DI=��f� ���Pv H*�f�j�=�M�:�$�ڙo�Ib��(a�z�f�8��\u0013� \u0013%�\u0018�������H�i�\u0018jݿV>\u0002\"� �v��eٽ?\u000ek) H#۽��߯�.�Hh\u0012w�\u0010�k迿c�;\u0006\u0015\u0017 �{$&c����\b�\u0000\u0001u�b�ä��gk��\u0010\"��2�%���N�\"!H)\u0012B]���b��\u0017�U�p�|f�p� �𼀳�vm7WG� ޣ/�\u0018^Q�D� \b�: \u0000�\u0006�\u000ee�Ӎ\u0005����\u000f�7�����\u0007�\u0010K \u000e�\u0001��_�8��I�[6L\u001bn�t����X�\u0010�� �s��_I��v��,��p�l����@)�Y��N��\u0001����� T����_/2%k��8��T��\u0012��`��D�? &��f�e"
+        }
+      ],
+      "success": true,
+      "winning_strategy": "direct_chrome",
+      "response_size": 27695,
+      "saved_file": "hpt_homepage.html"
+    },
+    {
+      "url": "https://online.hutchisonports.co.th",
+      "label": "online_service",
+      "attempts": [
+        {
+          "strategy": "direct_chrome",
+          "desc": "直連 Chrome UA＋完整標頭",
+          "url": "https://online.hutchisonports.co.th",
+          "status": 403,
+          "size": 5837,
+          "is_challenge": true,
+          "has_content": false,
+          "error": null,
+          "content_hash": "4258b624941b8343",
+          "snippet": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-9In8nnc4xcOuNkEsErCJ1p&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s"
+        },
+        {
+          "strategy": "session_cookie",
+          "desc": "Session 模式：先拿首頁 cookie 再訪問目標頁",
+          "url": "https://online.hutchisonports.co.th",
+          "status": 403,
+          "size": 5841,
+          "is_challenge": true,
+          "has_content": false,
+          "error": null,
+          "content_hash": "343c8e77471411e9",
+          "snippet": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-bk25Oiap4Q8hOsOeAo7PTv&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s"
+        },
+        {
+          "strategy": "referer_google",
+          "desc": "帶 Google Referer",
+          "url": "https://online.hutchisonports.co.th",
+          "status": 403,
+          "size": 5958,
+          "is_challenge": true,
+          "has_content": false,
+          "error": null,
+          "content_hash": "a3b04109634de171",
+          "snippet": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-xLkYDk9ez2AyImOsJZEGjc&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s"
+        },
+        {
+          "strategy": "referer_self",
+          "desc": "帶自身站台 Referer",
+          "url": "https://online.hutchisonports.co.th",
+          "status": 200,
+          "size": 35634,
+          "is_challenge": false,
+          "has_content": true,
+          "error": null,
+          "content_hash": "92c1963b270fc7f0",
+          "snippet": "<!DOCTYPE html> <html class=\"no-js page-13 app-HPT-SUPER-APP114\" lang=\"en\" > <head> <meta http-equiv=\"x-ua-compatible\" content=\"IE=edge\" /> <meta charset=\"utf-8\"> <title>HPT Digital Platform</title> <base href=\"/hptpcs/\" /> <link rel=\"stylesheet\" href=\"/i/app_ui/css/Core.min.css?v=26.2.2\" type=\"text/css\" /> <link rel=\"stylesheet\" href=\"/i/app_ui/css/Theme-Standard.min.css?v=26.2.2\" type=\"text/css\" /> <link rel=\"stylesheet\" href=\"/i/libraries/apex-utility-css/26.2.5/util-base.min.css?v=2"
+        }
+      ],
+      "success": true,
+      "winning_strategy": "referer_self",
+      "response_size": 35634,
+      "saved_file": "hpt_online_service.html"
+    }
+  ],
+  "success": true,
+  "winning_strategy": "referer_self",
+  "data_saved": true
+}
